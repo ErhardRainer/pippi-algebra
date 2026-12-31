@@ -26,6 +26,7 @@ Das Projekt ist eine augenzwinkernde Antwort auf Schlagzeilen über „gelöste�
 - [Das Preprint](#das-preprint)
 - [Drei Fragen an jede Durchbruchsmeldung](#drei-fragen-an-jede-durchbruchsmeldung)
 - [Entstehung](#entstehung)
+- [Lizenz](#lizenz)
 
 ## Was liegt in diesem Repository?
 
@@ -261,6 +262,19 @@ Die Inspiration kommt aus der spielerischen Rechenwelt von Pippi Langstrumpf.
 
 Fehler gefunden oder eine weitere Erweiterung formalisiert? Issues und Pull Requests sind willkommen.
 
+## Lizenz
+
+© 2026 Erhard Rainer
+
+| Inhalt | Lizenz |
+|---|---|
+| Code: [Pippi_Arithmetik.lean](Pippi_Arithmetik.lean) und [Pippi-Rechner.html](Pippi-Rechner.html) | [Apache License 2.0](LICENSE) |
+| Preprint in allen Fassungen (einschließlich Text und Abbildungen), README und Bilddateien | [CC BY 4.0](LICENSE-CC-BY-4.0) |
+
+Der im Preprint abgedruckte Lean-Code darf auch unter der Apache License 2.0 genutzt werden.
+
+Dieses Projekt ist ein unabhängiges Gedankenexperiment. Es steht in keiner Verbindung zu den Rechteinhabern von *Pippi Langstrumpf* und wird von ihnen nicht unterstützt. Die Lizenzen gewähren keine Rechte an diesem Namen oder dieser Figur.
+
 ---
 
 ## English summary
@@ -282,3 +296,5 @@ Irrationality of p is verified in Lean. Transcendence follows only *if* Schanuel
 Lean checks whether a proof matches a precisely formalised statement, not whether that statement means what the headline promises. So ask: What was actually defined? What was actually proved? And who checked that both match the claim?
 
 Developed with the help of ChatGPT.
+
+**License:** code under [Apache 2.0](LICENSE); texts and figures under [CC BY 4.0](LICENSE-CC-BY-4.0). © 2026 Erhard Rainer. This project is not affiliated with or endorsed by the rights holders of *Pippi Longstocking*.
