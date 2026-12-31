@@ -46,13 +46,17 @@ Das Projekt ist eine augenzwinkernde Antwort auf Schlagzeilen über „gelöste�
 
 Gesucht ist eine Operation mit 2 ⊛ 3 = 4 und 3 ⊛ 3 = 6. Ein Skalierungsfaktor genügt, und er passt zu beiden Gleichungen:
 
-$$a \circledast b = \tfrac{2}{3}\,ab$$
+```math
+a \circledast b = \tfrac{2}{3}\,ab
+```
 
 ### 2. Die Addition
 
 Naheliegend wäre „a + b + 2“. Das verträgt sich aber nicht mit der Multiplikation: Es entstünde kein Körper. Stattdessen nimmt man eine Potenzaddition, für nichtnegative Zahlen
 
-$$a \oplus b = \left(a^p + b^p\right)^{1/p}$$
+```math
+a \oplus b = \left(a^p + b^p\right)^{1/p}
+```
 
 und bestimmt den Exponenten $p$ so, dass 4 ⊕ 3 = 9 gilt.
 
@@ -60,11 +64,15 @@ und bestimmt den Exponenten $p$ so, dass 4 ⊕ 3 = 9 gilt.
 
 Alles lässt sich in einer Abbildung zusammenfassen:
 
-$$T(x) = \mathrm{sgn}(x)\left(\frac{2|x|}{3}\right)^{p} \qquad T^{-1}(y) = \tfrac{3}{2}\,\mathrm{sgn}(y)\,|y|^{1/p}$$
+```math
+T(x) = \mathrm{sgn}(x)\left(\frac{2|x|}{3}\right)^{p} \qquad T^{-1}(y) = \tfrac{3}{2}\,\mathrm{sgn}(y)\,|y|^{1/p}
+```
 
 Jede Pippi-Rechnung heißt: **hin mit T, gewöhnlich rechnen, zurück mit T⁻¹.**
 
-$$a \oplus b = T^{-1}\big(T(a)+T(b)\big) \qquad a \circledast b = T^{-1}\big(T(a)\cdot T(b)\big)$$
+```math
+a \oplus b = T^{-1}\big(T(a)+T(b)\big) \qquad a \circledast b = T^{-1}\big(T(a)\cdot T(b)\big)
+```
 
 So sieht das für 2 ⊛ 3 = 4 aus: Links werden 2 und 3 mit T abgebildet und die Koordinaten gewöhnlich multipliziert (≈ 2,05). Rechts führt T⁻¹ (im Bild U genannt) dieses Produkt auf 4 zurück.
 
@@ -126,7 +134,9 @@ Der Rechner arbeitet mit Gleitkommazahlen und ist **nicht** formal verifiziert. 
 
 $p$ ist die eindeutige reelle Lösung von
 
-$$4^p + 3^p = 9^p, \qquad p \approx 0{,}731773941349524$$
+```math
+4^p + 3^p = 9^p, \qquad p \approx 0{,}731773941349524
+```
 
 **Existenz und Eindeutigkeit:** $(4/9)^p + (1/3)^p$ ist stetig und streng fallend, bei 0 größer als 1 und bei 1 kleiner als 1.
 
@@ -143,7 +153,9 @@ $$4^p + 3^p = 9^p, \qquad p \approx 0{,}731773941349524$$
 
 Der Pippi-Einheitskreis erfüllt in klassischen Koordinaten $T(x)^2 + T(y)^2 = 1$. In den gewöhnlich beschrifteten Koordinaten heißt das
 
-$$\left|\tfrac{2x}{3}\right|^{2p} + \left|\tfrac{2y}{3}\right|^{2p} = 1$$
+```math
+\left|\tfrac{2x}{3}\right|^{2p} + \left|\tfrac{2y}{3}\right|^{2p} = 1
+```
 
 Das ist eine Superellipse mit Exponent $2p \approx 1{,}46$ und Achsenschnittpunkten bei ±1,5. Algebraisch ist es ein Kreis, euklidisch sieht er nicht so aus.
 
@@ -255,7 +267,9 @@ Fehler gefunden oder eine weitere Erweiterung formalisiert? Issues und Pull Requ
 
 **Pippi Algebra** is a thought experiment in which `2 ⊛ 3 = 4`, `4 ⊕ 3 = 9` and `3 ⊛ 3 = 6` are all true. It does not break mathematics: it is ordinary real arithmetic in different coordinates.
 
-$$T(x) = \mathrm{sgn}(x)\left(\frac{2|x|}{3}\right)^{p}, \qquad 4^p + 3^p = 9^p, \qquad p \approx 0.7318$$
+```math
+T(x) = \mathrm{sgn}(x)\left(\frac{2|x|}{3}\right)^{p}, \qquad 4^p + 3^p = 9^p, \qquad p \approx 0.7318
+```
 
 Transform with T, compute as usual, transform back. **Our ⊕ is not your +.**
 

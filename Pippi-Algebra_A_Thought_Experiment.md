@@ -43,11 +43,11 @@ The extended version also proves that the uniquely determined Pippi constant is 
 
 The playful arithmetic of Pippi Longstocking motivates three conditions. In our notation they read:
 
-$$
+```math
 2\circledast3=4,\qquad
 4\oplus3=9,\qquad
 3\circledast3=6.
-$$
+```
 
 We do not treat these statements as claims about classical addition and multiplication, but as requirements for constructing an alternative algebra. This changes the question fundamentally: instead of asking whether a false statement can become true, we ask which mathematical structure satisfies the given statements.
 
@@ -75,27 +75,27 @@ This distinction is crucial. One cannot keep all ordinary numerical values, all 
 
 We first look for a multiplication of the form
 
-$$
+```math
 a\circledast b=k\,ab.
-$$
+```
 
 Here $ab$ denotes the ordinary product. The first condition $2\circledast3=4$ gives $6k=4$, hence $k=\tfrac23$. The second multiplication condition gives $9k=6$ and therefore the same factor. The two conditions are thus compatible.
 
 Pippi multiplication is defined as
 
-$$
+```math
 \boxed{a\circledast b=\frac23 ab.}
-$$
+```
 
 Examples:
 
-$$
+```math
 2\circledast3=\frac23\cdot2\cdot3=4,
-$$
+```
 
-$$
+```math
 3\circledast3=\frac23\cdot3\cdot3=6.
-$$
+```
 
 | a | b | Ordinary product | Pippi product |
 |---:|---:|---:|---:|
@@ -112,23 +112,23 @@ The construction is deliberately simple. Within the family $kab$, the conditions
 
 In ordinary multiplication, 1 is the neutral element. For the newly defined multiplication we instead look for an element $\mathbf1_P$ such that
 
-$$
+```math
 a\circledast\mathbf1_P=a.
-$$
+```
 
 For $a\ne0$ this gives $\tfrac23\mathbf1_P=1$ and hence
 
-$$
+```math
 \boxed{\mathbf1_P=\frac32.}
-$$
+```
 
 So the ordinary number 1 is no longer the multiplicative identity. This is not an inconsistency but an immediate consequence of the definition. A field needs a multiplicative neutral element; it does not have to be labelled with the ordinary symbol 1 if we leave the values of the underlying set unchanged.
 
 For $a\ne0$, the multiplicative inverse satisfies $a\circledast a^{-1_P}=\tfrac32$. This gives
 
-$$
+```math
 a^{-1_P}=\frac{9}{4a}.
-$$
+```
 
 The Pippi reciprocal of 3 is therefore 0.75. The check $3\circledast0.75=1.5$ shows the correct meaning of the inverse. As in any field, division by zero is excluded.
 
@@ -140,15 +140,15 @@ Starting from $4+3=7$, one could superficially obtain the desired 9 by defining 
 
 We therefore need an addition that is systematically compatible with the multiplication. On the non-negative numbers, a power transformation suggests itself:
 
-$$
+```math
 a\oplus b=(a^p+b^p)^{1/p},\qquad a,b\ge0,\ p>0.
-$$
+```
 
 It is homogeneous, commutative and associative. The neutral element remains 0. Homogeneity means that for a non-negative ordinary factor $c$ the equation
 
-$$
+```math
 c(a\oplus b)=(ca)\oplus(cb)
-$$
+```
 
 holds. This makes the operation compatible with the scaled multiplication as well.
 
@@ -156,30 +156,30 @@ holds. This makes the operation compatible with the scaled multiplication as wel
 
 The third initial condition forces
 
-$$
+```math
 (4^p+3^p)^{1/p}=9.
-$$
+```
 
 Equivalently,
 
-$$
+```math
 \left(\frac49\right)^p+\left(\frac13\right)^p=1.
-$$
+```
 
 Setting $g(p)=(4/9)^p+(1/3)^p-1$, we have $g(0)=1>0$ and $g(1)=\tfrac79-1=-\tfrac29<0$. The function is continuous. Its derivative is
 
-$$
+```math
 g'(p)=\left(\frac49\right)^p\ln\left(\frac49\right)
 +\left(\frac13\right)^p\ln\left(\frac13\right).
-$$
+```
 
 Both logarithms are negative. Hence $g'(p)<0$, so $g$ is strictly decreasing. By the intermediate value theorem there is exactly one solution in $(0,1)$, and by monotonicity there is no other positive solution.
 
 The scientific calculator determines the parameter by bisection. It starts with the interval $[0,1]$ and halves it until numerical precision is exhausted. The value is approximately
 
-$$
+```math
 \boxed{p\approx0.731773941349524.}
-$$
+```
 
 The mathematical definition uses the exact, implicitly determined parameter, not its rounded decimal value. Thus $4\oplus3=9$ is an exact equality in theory. The calculator displays numerical approximations.
 
@@ -187,9 +187,9 @@ The mathematical definition uses the exact, implicitly determined parameter, not
 
 For $p\in(0,1)$, the sum of positive numbers becomes larger than the ordinary sum. For example, $4\oplus3=9>7$. For identical positive summands one obtains
 
-$$
+```math
 a\oplus a=2^{1/p}a.
-$$
+```
 
 Since $1/p>1$, the factor $2^{1/p}$ is greater than 2. The arithmetic effects therefore pull in opposite directions: for positive factors, the Pippi product is one third smaller than the ordinary product, whereas Pippi addition of positive numbers accelerates growth.
 
@@ -199,17 +199,17 @@ The numerical behaviour is not a constant additive shift but nonlinear. This ver
 
 **Definition.** The Pippi constant $p$ is the unique real number for which
 
-$$
+```math
 \boxed{4^p+3^p=9^p.}
-$$
+```
 
 The derivation in Section 3.2 already proves that $0<p<1$. The function $g$ considered there is in fact strictly decreasing on all of $\mathbb R$, so there is no other real solution. Its continuity and its signs at 0 and 1 give existence. Within the family made precise in Section 5.4, the constant is therefore forced by the three initial conditions, not merely by numerical fitting.
 
 A high-precision numerical evaluation gives
 
-$$
+```math
 p\approx0.73177394134952437564037166626614794.
-$$
+```
 
 This decimal representation serves only for orientation. The following number-theoretic proof is exact and uses no numerical approximation.
 
@@ -219,23 +219,23 @@ This decimal representation serves only for orientation. The following number-th
 
 **Proof.** Suppose $p$ were rational. Since $p>0$, there would be positive integers $m,n$ with $p=m/n$. Dividing the defining equation by $3^p$ gives
 
-$$
+```math
 \left(\frac43\right)^p+1=3^p.
-$$
+```
 
 Let $z=3^{m/n}$. Then $z$ satisfies the monic polynomial equation
 
-$$
+```math
 z^n-3^m=0.
-$$
+```
 
 An algebraic element is called **integral over $\mathbb Z$** (an algebraic integer) if it is a root of a monic polynomial with integer coefficients. So $z$ is an algebraic integer. Algebraic integers form a ring; in particular, $z-1$ is an algebraic integer, and so is every natural power of it.
 
 The rearranged defining equation, however, gives
 
-$$
+```math
 (z-1)^n=\left(\frac43\right)^m=\frac{4^m}{3^m}.
-$$
+```
 
 Thus the rational number $4^m/3^m$ would be an algebraic integer. Every rational algebraic integer is an ordinary integer. This can be shown directly: if a fully reduced fraction $a/b$ with $b>0$ is a root of a monic polynomial of degree $d$ with integer coefficients, then multiplying the polynomial equation by $b^d$ shows that $b$ divides $a^d$. Since $\gcd(a,b)=1$, it follows that $b=1$.
 
@@ -243,9 +243,9 @@ On the other hand, $4^m=2^{2m}$ and $3^m$ have no common prime factors. The frac
 
 This is a contradiction. The assumption of a rational exponent is false. Hence
 
-$$
+```math
 \boxed{p\in\mathbb R\setminus\mathbb Q.}\qquad\square
-$$
+```
 
 This proof is reproduced in Chapter 14 with the proof assistant Lean 4. There the integrality properties of algebraic integers, the passage from $\mathbb R$ to $\mathbb Q$ and the contradiction in the rational denominator are formally checked.
 
@@ -267,38 +267,38 @@ First, $L_2/L_3$ is irrational: if this positive quotient were equal to $r/s$ wi
 
 Now consider the four real numbers
 
-$$
+```math
 L_2,\quad L_3,\quad pL_2,\quad pL_3.
-$$
+```
 
 A rational linear relation would have the form
 
-$$
+```math
 (q_1+q_3p)L_2+(q_2+q_4p)L_3=0,
 \qquad q_i\in\mathbb Q.
-$$
+```
 
 If $q_1+q_3p\ne0$, then $L_2/L_3$ could be written as a quotient of algebraic numbers, contradicting its transcendence. So $q_1+q_3p=0$. Since $L_3\ne0$, it follows that $q_2+q_4p=0$ as well. The irrationality of $p$ forces $q_1=q_2=q_3=q_4=0$. The four numbers are therefore linearly independent over $\mathbb Q$.
 
 By Schanuel's conjecture, the field
 
-$$
+```math
 K=\mathbb Q(L_2,L_3,pL_2,pL_3,2,3,2^p,3^p)
-$$
+```
 
 then has transcendence degree at least 4 over $\mathbb Q$. The assumption that $p$ is algebraic implies, however, that adjoining $p$ does not increase the transcendence degree. In the correspondingly extended field, $L_2,L_3,2^p,3^p$ suffice as additional generators.
 
 Moreover, the defining equation gives
 
-$$
+```math
 (2^p)^2+3^p-(3^p)^2=0.
-$$
+```
 
 This is a non-trivial polynomial relation between $2^p$ and $3^p$. These two elements can therefore contribute at most one to the transcendence degree. Together with $L_2$ and $L_3$ we obtain
 
-$$
+```math
 \mathrm{trdeg}_{\mathbb Q}K\le3.
-$$
+```
 
 This contradicts the lower bound of 4. Under Schanuel's assumption, $p$ therefore cannot be algebraic and is consequently transcendental. $\square$
 
@@ -310,29 +310,29 @@ This contradicts the lower bound of 4. Under Schanuel's assumption, $p$ therefor
 
 On the non-negative real numbers we define
 
-$$
+```math
 T(x)=\left(\frac23x\right)^p.
-$$
+```
 
 The inverse function is
 
-$$
+```math
 T^{-1}(y)=\frac32y^{1/p}.
-$$
+```
 
 The functions are strictly monotone and mutually inverse. They do not merely transform individual symbols but all numerical values continuously. The classical coordinate of a Pippi element is $T(x)$; the label $x$ on the original number line is nevertheless retained.
 
 For addition we have
 
-$$
+```math
 T(a\oplus b)=\left(\frac23\right)^p(a^p+b^p)=T(a)+T(b).
-$$
+```
 
 Correspondingly, for multiplication:
 
-$$
+```math
 T(a\circledast b)=\left(\frac23\cdot\frac23ab\right)^p=\left(\frac23a\right)^p\left(\frac23b\right)^p=T(a)T(b).
-$$
+```
 
 These two identities are the foundation of the whole thought experiment. An expression is translated into classical coordinates, evaluated conventionally and then transformed back.
 
@@ -340,35 +340,35 @@ These two identities are the foundation of the whole thought experiment. An expr
 
 The original power formula on the non-negative numbers alone does not permit arbitrary negative results. For a scientific calculator this is impractical. A bijective extension therefore uses the sign function:
 
-$$
+```math
 \boxed{T(x)=\mathrm{sgn}(x)
 \left(\frac{2|x|}{3}\right)^p,\quad x\in\mathbb R.}
-$$
+```
 
 With $\mathrm{sgn}(0)=0$, the inverse map is
 
-$$
+```math
 \boxed{U(y)=T^{-1}(y)=\frac32\mathrm{sgn}(y)|y|^{1/p}.}
-$$
+```
 
 Both maps are continuous, strictly monotone and bijective on the whole real line. All four basic operations can thus be defined uniformly:
 
-$$
+```math
 a\oplus b=U(T(a)+T(b)),\qquad a\ominus b=U(T(a)-T(b)).
-$$
+```
 
-$$
+```math
 a\circledast b=U(T(a)T(b)),\qquad a\oslash b=U(T(a)/T(b)),\quad b\ne0.
-$$
+```
 
 For negative values too, multiplication simplifies to $\tfrac23ab$ and division to $\tfrac{3a}{2b}$. The additive inverse of $a$ is still $-a$, because $T$ and $U$ are odd functions.
 
 For addition there is also a direct formula with signed powers. With $s(x)=\mathrm{sgn}(x)|x|^p$,
 
-$$
+```math
 a\oplus b=\mathrm{sgn}(s(a)+s(b))
 |s(a)+s(b)|^{1/p}.
-$$
+```
 
 The scaling factors cancel there. Subtraction is addition of the ordinary negative value. Thus $4\ominus4=0$, and for example $3\ominus9=-4$, since $4\oplus3=9$.
 
@@ -411,9 +411,9 @@ In the left panel, the input 2 is mapped by the blue curve to about 1.2343; simi
 
 In the right panel, the same classical value is read as the horizontal input of the inverse function. The corresponding point lies at height 4. The equation therefore reads exactly
 
-$$
+```math
 2\circledast3=U(T(2)\cdot T(3))=4.
-$$
+```
 
 The diagram illustrates why the seemingly strange result does not contradict classical mathematics. It is not 2 and 3 that are multiplied in the ordinary way, but their transformed coordinates. Only the back-transformation yields the output 4. Applying the same steps to addition, one would replace the classical product in between with the sum.
 
@@ -423,18 +423,18 @@ In a common numerical coordinate system, the inverse curve is the reflection of 
 
 For points or vectors in the plane, the transformation is applied componentwise:
 
-$$
+```math
 \Phi(x,y)=(T(x),T(y)),\qquad
 \Phi^{-1}(u,v)=(U(u),U(v)).
-$$
+```
 
 If addition and multiplication by scalars are defined componentwise according to Pippi arithmetic, the classical vector space structure can be transferred to the Pippi plane. $\Phi$ respects these operations; it is, however, not a linear map with respect to the unchanged ordinary vector space operations.
 
 A continuous illustration of the transition is obtained by the graphical interpolation
 
-$$
+```math
 M_\alpha(x)=(1-\alpha)x+\alpha T(x),\qquad 0\le\alpha\le1.
-$$
+```
 
 Applied to the plane, $\Phi_\alpha(x,y)=(M_\alpha(x),M_\alpha(y))$. The end points correspond to the unchanged Pippi representation ($\alpha=0$) and the classical coordinates ($\alpha=1$). The intermediate states are a visualisation, not additional Pippi number systems. Since $M_\alpha$ is continuous, strictly monotone and unbounded in both directions, each of these intermediate states is continuous and invertible as a coordinate transformation.
 
@@ -446,9 +446,9 @@ The blue grid represents integer lines of the original coordinates. Vertical lin
 
 For $x\ne0$ we have
 
-$$
+```math
 T'(x)=p\left(\frac23\right)^p|x|^{p-1}.
-$$
+```
 
 Since $p<1$, this derivative grows strongly near zero and decreases with increasing distance from the origin. Small intervals near zero can be stretched locally, while further out they are increasingly compressed. This is a statement about local derivatives, not a claim that every whole unit interval near zero must become larger. In particular, the grid cells shown are no longer of equal size.
 
@@ -456,23 +456,23 @@ Since $p<1$, this derivative grows strongly near zero and decreases with increas
 
 The Pippi unit is $1_P=U(1)=1.5$. The Pippi unit circle is the set of points for which
 
-$$
+```math
 \mathrm{Pow}_P(x,2)\oplus
 \mathrm{Pow}_P(y,2)=1_P
-$$
+```
 
 holds. Applying $T$ gives
 
-$$
+```math
 T(x)^2+T(y)^2=1.
-$$
+```
 
 The coordinates of the classical image therefore lie exactly on the ordinary unit circle. In Pippi coordinates the same condition reads
 
-$$
+```math
 \left|\frac{2x}{3}\right|^{2p}
 +\left|\frac{2y}{3}\right|^{2p}=1.
-$$
+```
 
 This curve is a superellipse with exponent $2p\approx1.463548$. Its intercepts with the axes are $(\pm1.5,0)$ and $(0,\pm1.5)$, because the Pippi radius is one unit. In the course of the transformation, the violet curve in Figure 2 turns into an ordinary circle of radius 1.
 
@@ -480,15 +480,15 @@ This curve is a superellipse with exponent $2p\approx1.463548$. Its intercepts w
 
 A Pippi line with Pippi coefficients $a,b,c$ satisfies
 
-$$
+```math
 (a\circledast x)\oplus(b\circledast y)=c.
-$$
+```
 
 In the classical coordinate system $(u,v)=\Phi(x,y)$ this becomes
 
-$$
+```math
 T(a)u+T(b)v=T(c).
-$$
+```
 
 Concretely, the orange curve in the figure is the preimage of the classical line $v=0.65u+0.25$. In ordinary original coordinates it is generally curved, but it is a line in the transferred algebraic sense. After the complete forward map it is straight in the Euclidean sense. Pippi lines through the origin remain geometrically straight too, because the signed power map is homogeneous for positive scalars.
 
@@ -512,15 +512,15 @@ Figure 2 thus illustrates the difference between preserving algebraic structure 
 
 The structure
 
-$$
+```math
 \mathcal P=(\mathbb R,\oplus,\circledast,<)
-$$
+```
 
 with the operations defined above is an ordered field. The proof follows from transporting the field structure via $T$. The map
 
-$$
+```math
 T:\mathcal P\longrightarrow(\mathbb R,+,\cdot,<)
-$$
+```
 
 is bijective, preserves addition and multiplication and is strictly monotone. All field and order axioms are therefore inherited. This is a general mathematical construction often referred to as transport of structure.
 
@@ -544,24 +544,24 @@ On the non-negative real numbers alone, by contrast, there is only a semiring st
 
 For arbitrary real $a,b,c$ we have
 
-$$
+```math
 T(a\circledast(b\oplus c))=T(a)(T(b)+T(c)).
-$$
+```
 
-$$
+```math
 T(a)(T(b)+T(c))=T(a)T(b)+T(a)T(c).
-$$
+```
 
-$$
+```math
 T(a)T(b)+T(a)T(c)=T((a\circledast b)\oplus(a\circledast c)).
-$$
+```
 
 Since $T$ is injective, it follows that
 
-$$
+```math
 a\circledast(b\oplus c)
 =(a\circledast b)\oplus(a\circledast c).
-$$
+```
 
 Instead of laborious case-by-case checks, it suffices to show that the transformation preserves structure and is bijective. This highlights the mathematical advantage of the chosen approach.
 
@@ -569,9 +569,9 @@ Instead of laborious case-by-case checks, it suffices to show that the transform
 
 The internal number one is $\mathbf1_P=U(1)=1.5$. The internal number two arises from adding two identity elements:
 
-$$
+```math
 \mathbf2_P=\mathbf1_P\oplus\mathbf1_P=U(2).
-$$
+```
 
 In general, the internal natural number is $\mathbf n_P=U(n)=\tfrac32n^{1/p}$. It differs from the ordinary numeral $n$, unless the two happen to coincide.
 
@@ -592,9 +592,9 @@ The chosen multiplication forces the factor $2/3$ as long as we consider the fam
 
 Setting $F(u)=T(1.5u)$ for $u>0$, it follows that
 
-$$
+```math
 F(uv)=F(u)F(v).
-$$
+```
 
 A positive continuous multiplicative function of this kind can be written as $F(u)=u^p$: the logarithm $H(t)=\ln F(e^t)$ satisfies the additive Cauchy equation $H(s+t)=H(s)+H(t)$, and continuity forces $H(t)=pt$. Strict monotonicity means $p>0$. The condition $4\oplus3=9$ determines this exponent uniquely.
 
@@ -618,41 +618,41 @@ For nested expressions we use the usual order of operations: brackets, powers, m
 
 Consider the expression
 
-$$
+```math
 (3\circledast5)\oplus
 6\circledast(7\circledast8).
-$$
+```
 
 The multiplication steps give
 
-$$
+```math
 3\circledast5=10,
 \qquad 7\circledast8=\frac{112}{3},
-$$
+```
 
-$$
+```math
 6\circledast\frac{112}{3}=\frac{448}{3}.
-$$
+```
 
 Now the Pippi addition follows:
 
-$$
+```math
 10\oplus\frac{448}{3}
 =\left(10^p+\left(\frac{448}{3}\right)^p\right)^{1/p}
 \approx178.249125206.
-$$
+```
 
 The classical comparison calculation with the same labelled numbers is
 
-$$
+```math
 (3\cdot5)+6(7\cdot8)=351.
-$$
+```
 
 The result 351 is not the classical coordinate of the Pippi result. The **isomorphic** classical calculation is rather
 
-$$
+```math
 (T(3)T(5))+T(6)(T(7)T(8)).
-$$
+```
 
 Only applying $U$ to its value afterwards yields the Pippi result. The calculator therefore shows the comparison calculation and the coordinate calculation separately.
 
@@ -662,9 +662,9 @@ Pippi division is the inverse of the Pippi product. For example, $6\oslash3=3$, 
 
 The scientific calculator defines the percent sign as the transferred classical function $f(y)=y/100$. Thus
 
-$$
+```math
 a\%_P=U(T(a)/100).
-$$
+```
 
 This convention differs from ordinary division of the labelled value by 100, and also from Pippi division by a denominator labelled 100. A fully transferred division by the classical number 100 corresponds to Pippi division by the element $U(100)$.
 
@@ -674,16 +674,16 @@ This convention differs from ordinary division of the labelled value by 100, and
 
 For powers, two interpretations have to be kept apart. First, an exponent $n$ is an ordinary natural count of factors. Repeated Pippi multiplication gives, for $n\ge1$,
 
-$$
+```math
 \boxed{\mathrm{Pow}_P(a,n)=
 \left(\frac23\right)^{n-1}a^n.}
-$$
+```
 
 For $n=0$, the empty product is defined as $\mathbf1_P=1.5$, for $a\ne0$. Negative integer exponents correspond to repeated multiplication of the Pippi inverse. In general, the calculator uses
 
-$$
+```math
 \mathrm{Pow}_P(a,n)=U(T(a)^n),
-$$
+```
 
 wherever the ordinary real power is defined. In particular, a non-integer ordinary exponent with a positive base serves as a continuous extension. $0^0$ and negative powers of zero are treated as undefined in the implementation.
 
@@ -703,15 +703,15 @@ In the calculator, the symbol `^` stands for this count interpretation. It is ri
 
 Alternatively, the exponent itself can be understood as a Pippi element. It is then transformed by $T$ as well:
 
-$$
+```math
 \boxed{\mathrm{Pow}_{PP}(a,b)=U(T(a)^{T(b)}).}
-$$
+```
 
 The calculator calls this operation `powp(a;b)`. Thus, for example,
 
-$$
+```math
 \mathrm{Pow}_{PP}(a,U(2))=\mathrm{Pow}_P(a,2).
-$$
+```
 
 A user must therefore not expect `powp(3;2)` to give the same result as `3^2`: the ordinary label 2 is not the internal Pippi element $U(2)$. For a fully structure-preserving version of $x^y$, this additional transformation of the second argument is essential.
 
@@ -719,16 +719,16 @@ A user must therefore not expect `powp(3;2)` to give the same result as `3^2`: t
 
 The $n$-th root with an ordinary positive degree $n$ is the inverse of the corresponding power on its domain:
 
-$$
+```math
 \mathrm{Root}_P(a,n)=U(\sqrt[n]{T(a)}).
-$$
+```
 
 For $a\ge0$ and $n>0$ one obtains
 
-$$
+```math
 \boxed{\mathrm{Root}_P(a,n)=
 \sqrt[n]{\left(\frac32\right)^{n-1}a}.}
-$$
+```
 
 For odd integer degrees, the root can be extended to negative numbers. For even degrees, the root of a negative number is undefined in the real number system; nor do even powers have a two-sided inverse function on all of $\mathbb R$.
 
@@ -746,19 +746,19 @@ The functions `sqrt(a)`, `cbrt(a)` and `root(a;n)` use fixed or ordinary degrees
 
 The factorial once again illustrates the difference between an ordinary count and a Pippi element. One natural construction multiplies the ordinarily labelled numbers 1 to $n$ with Pippi multiplication:
 
-$$
+```math
 \mathrm{FactN}_P(n)
 =1\circledast2\circledast\cdots\circledast n
 =\left(\frac23\right)^{n-1}n!
-$$
+```
 
 for ordinary integers $n\ge1$, and $\mathrm{FactN}_P(0)=1.5$. Thus $3!_P=8/3$, since $1\circledast2=4/3$ and $(4/3)\circledast3=8/3$.
 
 The fully transferred factorial, by contrast, is
 
-$$
+```math
 \mathrm{Fact}_P(a)=U(T(a)!),
-$$
+```
 
 where $T(a)$ must be a non-negative integer. For the internal element $U(3)$ the result is $U(6)\approx17.356726$. The two functions have different domains and must not be confused. The calculator offers both: `n!` or `factn(n)` for ordinarily labelled factors, and `fact(a)` for the transported classical factorial.
 
@@ -768,10 +768,10 @@ where $T(a)$ must be a non-negative integer. For the internal element $U(3)$ the
 
 For every classical real function $f:D\subseteq\mathbb R^k\to\mathbb R$ we define the Pippi counterpart
 
-$$
+```math
 \boxed{f_P(x_1,\ldots,x_k)=
  U(f(T(x_1),\ldots,T(x_k))).}
-$$
+```
 
 The domain is transformed as well: a combination of inputs is admissible if the transformed values lie in the original classical domain. Functions thereby inherit their composition relations. If $g$ is the inverse function of $f$, then $g_P(f_P(x))=x$ also holds on the corresponding domains.
 
@@ -781,16 +781,16 @@ The advantage of this rule is that no new algebra has to be invented for each sc
 
 The transferred functions are
 
-$$
+```math
 \exp_P(x)=U(e^{T(x)}),\qquad
 \ln_P(x)=U(\ln(T(x))).
-$$
+```
 
 The logarithm requires $T(x)>0$, or equivalently $x>0$. We have $\ln_P(\exp_P(x))=x$ for real $x$. The familiar exponential equation carries over too:
 
-$$
+```math
 \exp_P(a\oplus b)=\exp_P(a)\circledast\exp_P(b).
-$$
+```
 
 In the Pippi field, Euler's number $e$ becomes the element $e_P=U(e)\approx5.882650$. Accordingly, $\exp_P(\mathbf1_P)=e_P$ and $\exp_P(0)=\mathbf1_P=1.5$.
 
@@ -800,23 +800,23 @@ The base-10 and base-2 logarithms are $U(\log_{10}(T(x)))$ and $U(\log_2(T(x)))$
 
 For the sine, for example,
 
-$$
+```math
 \sin_P(x)=U(\sin(T(x))).
-$$
+```
 
 Cosine, tangent and the inverse trigonometric functions are transferred in the same way. The constant $\pi_P=U(\pi)\approx7.169148$ is the Pippi counterpart of pi. An angle of classically $\pi/2$ corresponds to the element $U(\pi/2)$, not to the conventional number $\pi/2$ as a Pippi input.
 
 This gives
 
-$$
+```math
 \sin_P(U(\pi/2))=U(1)=1.5.
-$$
+```
 
 So the Pippi sine is bounded by the labelled values -1.5 and 1.5; its classical coordinate stays in the interval $[-1,1]$. The familiar trigonometric identity becomes
 
-$$
+```math
 \sin_P(x)^2_P\oplus\cos_P(x)^2_P=\mathbf1_P.
-$$
+```
 
 Here the squared values are computed with Pippi multiplication. The right-hand side is the Pippi identity element, not the ordinary 1.
 
@@ -834,21 +834,21 @@ Among other things, the transferred sign function returns $\mathbf1_P$ instead o
 
 A Pippi-linear equation reads
 
-$$
+```math
 a\circledast x\oplus b=c.
-$$
+```
 
 For $a\ne0$ it follows that
 
-$$
+```math
 x=(c\ominus b)\oslash a.
-$$
+```
 
 Alternatively, it can be solved in classical coordinates. With $z=T(x)$ we get
 
-$$
+```math
 T(a)z+T(b)=T(c).
-$$
+```
 
 The classical solution $z$ is translated back into a Pippi value with $U$. If $a=0$, the usual degenerate cases arise: either every value is a solution or no value satisfies the equation.
 
@@ -856,23 +856,23 @@ The classical solution $z$ is translated back into a Pippi value with $U$. If $a
 
 For
 
-$$
+```math
 a\circledast x^2_P\oplus b\circledast x\oplus c=0
-$$
+```
 
 one obtains the classical quadratic equation
 
-$$
+```math
 T(a)z^2+T(b)z+T(c)=0.
-$$
+```
 
 The discriminant in classical coordinates determines the number of real solutions. Back-transformation gives the Pippi solutions. The scientific calculator uses a numerically more favourable variant of the quadratic formula to reduce cancellation when the solutions differ greatly in size.
 
 For example, the equation with $a=1.5$, $b=0$, $c=-6$ reads
 
-$$
+```math
 x^2_P\oplus(-6)=0.
-$$
+```
 
 Since $1.5$ is the Pippi unit, it simplifies to $x\circledast x=6$. The two real solutions are $x=3$ and $x=-3$. The classical equation with the same ordinarily labelled coefficients would instead be $1.5x^2-6=0$, with solutions $\pm2$.
 
@@ -882,27 +882,27 @@ Since $1.5$ is the Pippi unit, it simplifies to $x\circledast x=6$. The two real
 
 For a matrix $A=(a_{ij})$ we define
 
-$$
+```math
 \mathcal T(A)=(T(a_{ij})).
-$$
+```
 
 This transformation of the entries must not be confused with the usual matrix function in the sense of a spectral decomposition. It is componentwise. Addition and the matrix product are defined with Pippi operations on the entries. Then
 
-$$
+```math
 \mathcal T(A\oplus B)=\mathcal T(A)+\mathcal T(B),
-$$
+```
 
-$$
+```math
 \mathcal T(A\circledast B)=\mathcal T(A)\mathcal T(B),
-$$
+```
 
 where the second product denotes the ordinary matrix product in classical coordinates.
 
 The Pippi identity matrix has 1.5 on the main diagonal and 0 elsewhere. $\mathcal T$ maps it to the classical identity matrix. Inverses, determinants and transposition can be transferred accordingly.
 
-$$
+```math
 \det_P(A)=U(\det(\mathcal T(A))).
-$$
+```
 
 The rank differs from the determinant: it describes a dimension, that is, an ordinary count. The rank is therefore not transformed back with $U$. It is invariant under the field isomorphism.
 
@@ -910,17 +910,17 @@ The rank differs from the determinant: it describes a dimension, that is, an ord
 
 The system
 
-$$
+```math
 \begin{pmatrix}2&1\\1&3\end{pmatrix}
 \circledast
 \begin{pmatrix}x_1\\x_2\end{pmatrix}
 =
 \begin{pmatrix}4\\9\end{pmatrix}
-$$
+```
 
 denotes a matrix product in the Pippi field, meaning that the products and sums inside the matrix multiplication are Pippi operations. The classical coordinate equation is approximately
 
-$$
+```math
 \begin{pmatrix}
 1.234318&0.743260\\
 0.743260&1.660680
@@ -928,15 +928,15 @@ $$
 \begin{pmatrix}z_1\\z_2\end{pmatrix}
 =
 \begin{pmatrix}2.049806\\3.710486\end{pmatrix}.
-$$
+```
 
 Solving classically and transforming back componentwise gives
 
-$$
+```math
 \begin{pmatrix}x_1\\x_2\end{pmatrix}
 \approx
 \begin{pmatrix}0.475738417\\3.976971877\end{pmatrix}.
-$$
+```
 
 The ordinary comparison calculation with the original numbers as classical matrix entries yields $x_1=0.6$ and $x_2=2.8$. The differing solutions demonstrate the distinction between the alternative algebra and ordinary arithmetic with the same labelled values.
 
@@ -946,10 +946,10 @@ Gauss–Jordan elimination can be applied to rectangular matrices in the same wa
 
 In the back-transformation, the linear combinations must be expressed with Pippi operations. If $z=z_0+\sum_i\lambda_iw_i$ is the classical representation, then componentwise
 
-$$
+```math
 x=x_0\oplus\bigoplus_i t_i\circledast v_i,
 \qquad t_i=U(\lambda_i).
-$$
+```
 
 The values $x_0, v_i$ are the componentwise back-transformations of the classical vectors. The number of free parameters is preserved.
 
@@ -1080,9 +1080,9 @@ The formalisation is not a formally verified implementation of the HTML calculat
 
 Lean first defines the continuous, strictly decreasing function
 
-$$
+```math
 f(x)=(4/9)^x+(1/3)^x.
-$$
+```
 
 The intermediate value theorem is used to prove that a solution exists in the interval $(0,1)$. `Classical.choose` defines $p$ from this existence proof. Monotonicity gives uniqueness, and algebraic rearrangement yields the original defining equation.
 
@@ -1195,9 +1195,9 @@ The initial question can be answered with a clear mathematical distinction. No, 
 
 The scaled multiplication
 
-$$
+```math
 a\circledast b=\frac23ab
-$$
+```
 
 and the addition defined via a strictly increasing power transformation satisfy all three Pippi equations. The unique parameter within the chosen family is $p\approx0.731773941349524$. The signed extension to $\mathbb R$ yields a complete ordered field that is isomorphic to classical real algebra via $T$.
 

@@ -41,11 +41,11 @@ Die erweiterte Fassung beweist außerdem, dass die eindeutig bestimmte Pippi-Kon
 
 Die spielerische Rechenwelt von Pippi Langstrumpf motiviert drei Bedingungen. In unserer Notation lauten sie:
 
-$$
+```math
 2\circledast3=4,\qquad
 4\oplus3=9,\qquad
 3\circledast3=6.
-$$
+```
 
 Wir behandeln diese Aussagen nicht als Behauptungen über die klassische Addition und Multiplikation, sondern als Anforderungen an die Konstruktion einer alternativen Algebra. Damit ändert sich die Fragestellung grundlegend: Statt zu prüfen, ob eine falsche Aussage wahr wird, fragen wir, welche mathematische Struktur die vorgegebenen Aussagen erfüllt.
 
@@ -73,27 +73,27 @@ Diese Unterscheidung ist entscheidend. Man kann nicht gleichzeitig alle gewöhnl
 
 Wir suchen zunächst eine Multiplikation in der Form
 
-$$
+```math
 a\circledast b=k\,ab.
-$$
+```
 
 Hier bezeichnet $ab$ das gewöhnliche Produkt. Aus der ersten Bedingung $2\circledast3=4$ folgt $6k=4$, also $k=\tfrac23$. Die zweite Multiplikationsbedingung ergibt $9k=6$ und damit denselben Faktor. Die beiden Bedingungen sind also miteinander vereinbar.
 
 Die Pippi-Multiplikation wird festgelegt als
 
-$$
+```math
 \boxed{a\circledast b=\frac23 ab.}
-$$
+```
 
 Beispiele:
 
-$$
+```math
 2\circledast3=\frac23\cdot2\cdot3=4,
-$$
+```
 
-$$
+```math
 3\circledast3=\frac23\cdot3\cdot3=6.
-$$
+```
 
 | a | b | Gewöhnliches Produkt | Pippi-Produkt |
 |---:|---:|---:|---:|
@@ -110,23 +110,23 @@ Die Konstruktion ist bewusst schlicht. Innerhalb der Familie $kab$ ist $k=\tfrac
 
 In der gewöhnlichen Multiplikation ist 1 das neutrale Element. Für die neu definierte Multiplikation suchen wir stattdessen ein Element $\mathbf1_P$, so dass
 
-$$
+```math
 a\circledast\mathbf1_P=a.
-$$
+```
 
 Für $a\ne0$ liefert dies $\tfrac23\mathbf1_P=1$ und folglich
 
-$$
+```math
 \boxed{\mathbf1_P=\frac32.}
-$$
+```
 
 Die gewöhnliche Zahl 1 ist also nicht mehr das multiplikative Einselement. Das ist keine Inkonsistenz, sondern eine unmittelbare Konsequenz der Definition. Ein Körper benötigt ein multiplikatives neutrales Element; es muss nicht durch das gewöhnliche Symbol 1 beschriftet sein, wenn wir die Zahlenwerte der Trägermenge unverändert lassen.
 
 Für $a\ne0$ erfüllt das multiplikative Inverse die Gleichung $a\circledast a^{-1_P}=\tfrac32$. Es ergibt sich
 
-$$
+```math
 a^{-1_P}=\frac{9}{4a}.
-$$
+```
 
 Der Pippi-Kehrwert von 3 ist daher 0,75. Die Probe $3\circledast0{,}75=1{,}5$ zeigt die korrekte Bedeutung des Inversen. Division durch null ist wie in einem gewöhnlichen Körper ausgeschlossen.
 
@@ -138,15 +138,15 @@ Aus $4+3=7$ ließe sich die gewünschte 9 oberflächlich gewinnen, indem man die
 
 Wir benötigen deshalb eine Addition, die sich systematisch mit der Multiplikation verträgt. Auf nichtnegativen Zahlen bietet sich eine Potenztransformation an:
 
-$$
+```math
 a\oplus b=(a^p+b^p)^{1/p},\qquad a,b\ge0,\ p>0.
-$$
+```
 
 Sie ist homogen, kommutativ und assoziativ. Das neutrale Element bleibt 0. Die Homogenität bedeutet, dass für einen nichtnegativen gewöhnlichen Faktor $c$ die Gleichung
 
-$$
+```math
 c(a\oplus b)=(ca)\oplus(cb)
-$$
+```
 
 gilt. Dadurch verträgt sich die Operation auch mit der skalierten Multiplikation.
 
@@ -154,30 +154,30 @@ gilt. Dadurch verträgt sich die Operation auch mit der skalierten Multiplikatio
 
 Die dritte Ausgangsbedingung erzwingt
 
-$$
+```math
 (4^p+3^p)^{1/p}=9.
-$$
+```
 
 Äquivalent ist
 
-$$
+```math
 \left(\frac49\right)^p+\left(\frac13\right)^p=1.
-$$
+```
 
 Setzen wir $g(p)=(4/9)^p+(1/3)^p-1$, so gilt $g(0)=1>0$ und $g(1)=\tfrac79-1=-\tfrac29<0$. Die Funktion ist stetig. Ihre Ableitung lautet
 
-$$
+```math
 g'(p)=\left(\frac49\right)^p\ln\left(\frac49\right)
 +\left(\frac13\right)^p\ln\left(\frac13\right).
-$$
+```
 
 Beide Logarithmen sind negativ. Deshalb gilt $g'(p)<0$, wodurch $g$ streng monoton fällt. Nach dem Zwischenwertsatz gibt es genau eine Lösung in $(0,1)$, und wegen der Monotonie keine weitere positive Lösung.
 
 Der wissenschaftliche Rechner bestimmt den Parameter per Bisektion. Er startet mit dem Intervall $[0,1]$ und halbiert es so lange, bis die numerische Genauigkeit ausgeschöpft ist. Der Wert beträgt näherungsweise
 
-$$
+```math
 \boxed{p\approx0{,}731773941349524.}
-$$
+```
 
 Die mathematische Definition verwendet den exakten, implizit bestimmten Parameter, nicht dessen gerundeten Dezimalwert. Somit ist $4\oplus3=9$ in der Theorie eine exakte Gleichheit. Der Taschenrechner zeigt numerische Näherungen an.
 
@@ -185,9 +185,9 @@ Die mathematische Definition verwendet den exakten, implizit bestimmten Paramete
 
 Für $p\in(0,1)$ wird die Addition gleichgerichteter positiver Zahlen größer als die gewöhnliche Summe. Beispielsweise gilt $4\oplus3=9>7$. Für identische positive Summanden erhält man
 
-$$
+```math
 a\oplus a=2^{1/p}a.
-$$
+```
 
 Weil $1/p>1$, ist der Faktor $2^{1/p}$ größer als 2. Die arithmetischen Effekte sind damit gegenläufig: Bei positiven Faktoren ist das Pippi-Produkt um ein Drittel kleiner als das gewöhnliche Produkt; die Pippi-Addition positiver Zahlen beschleunigt dagegen das Wachstum.
 
@@ -197,17 +197,17 @@ Das Zahlenverhalten ist nicht konstant additiv verschoben, sondern nichtlinear. 
 
 **Definition.** Die Pippi-Konstante $p$ ist die eindeutige reelle Zahl, für die
 
-$$
+```math
 \boxed{4^p+3^p=9^p.}
-$$
+```
 
 Die Herleitung in Abschnitt 3.2 beweist bereits, dass $0<p<1$ gilt. Die dort betrachtete Funktion $g$ ist sogar auf ganz $\mathbb R$ streng fallend, weshalb es keine weitere reelle Lösung gibt. Ihre Stetigkeit und die Vorzeichen bei 0 und 1 liefern die Existenz. Innerhalb der in Abschnitt 5.4 präzisierten Familie ergibt sich die Konstante somit zwingend aus den drei Ausgangsbedingungen, nicht erst durch eine numerische Anpassung.
 
 Eine hochpräzise numerische Auswertung ergibt
 
-$$
+```math
 p\approx0{,}73177394134952437564037166626614794.
-$$
+```
 
 Diese Dezimaldarstellung dient lediglich der Orientierung. Der folgende zahlentheoretische Beweis ist exakt und verwendet keine numerische Näherung.
 
@@ -217,23 +217,23 @@ Diese Dezimaldarstellung dient lediglich der Orientierung. Der folgende zahlenth
 
 **Beweis.** Angenommen, $p$ wäre rational. Wegen $p>0$ gäbe es positive ganze Zahlen $m,n$ mit $p=m/n$. Teilt man die Definitionsgleichung durch $3^p$, so erhält man
 
-$$
+```math
 \left(\frac43\right)^p+1=3^p.
-$$
+```
 
 Setzen wir $z=3^{m/n}$. Dann erfüllt $z$ die monische Polynomgleichung
 
-$$
+```math
 z^n-3^m=0.
-$$
+```
 
 Ein algebraisches Element heißt **ganz über $\mathbb Z$** (algebraische ganze Zahl), wenn es Nullstelle eines normierten Polynoms mit ganzzahligen Koeffizienten ist. Also ist $z$ algebraisch ganz. Algebraische ganze Zahlen bilden einen Ring; insbesondere ist $z-1$ algebraisch ganz und auch jede natürliche Potenz davon.
 
 Aus der umgeformten Definitionsgleichung folgt aber
 
-$$
+```math
 (z-1)^n=\left(\frac43\right)^m=\frac{4^m}{3^m}.
-$$
+```
 
 Damit wäre die rationale Zahl $4^m/3^m$ algebraisch ganz. Jede rationale algebraische ganze Zahl ist eine gewöhnliche ganze Zahl. Dies lässt sich unmittelbar zeigen: Ist ein vollständig gekürzter Bruch $a/b$ mit $b>0$ Nullstelle eines normierten Polynoms vom Grad $d$ mit ganzzahligen Koeffizienten, dann ergibt die Multiplikation der Polynomgleichung mit $b^d$, dass $b$ den Wert $a^d$ teilt. Wegen $\gcd(a,b)=1$ folgt $b=1$.
 
@@ -241,9 +241,9 @@ Andererseits haben $4^m=2^{2m}$ und $3^m$ keine gemeinsamen Primfaktoren. Der Br
 
 Das ist ein Widerspruch. Die Annahme eines rationalen Exponenten ist falsch. Damit gilt
 
-$$
+```math
 \boxed{p\in\mathbb R\setminus\mathbb Q.}\qquad\square
-$$
+```
 
 Dieser Beweis wird in Kapitel 14 mit dem Beweisassistenten Lean 4 nachvollzogen. Dort werden die Integraleigenschaft algebraischer ganzer Zahlen, der Übergang von $\mathbb R$ nach $\mathbb Q$ und der Widerspruch beim rationalen Nenner formal überprüft.
 
@@ -265,38 +265,38 @@ Zunächst ist $L_2/L_3$ irrational: Wäre dieser positive Quotient gleich $r/s$ 
 
 Nun betrachten wir die vier reellen Zahlen
 
-$$
+```math
 L_2,\quad L_3,\quad pL_2,\quad pL_3.
-$$
+```
 
 Eine rationale lineare Relation hätte die Form
 
-$$
+```math
 (q_1+q_3p)L_2+(q_2+q_4p)L_3=0,
 \qquad q_i\in\mathbb Q.
-$$
+```
 
 Wäre $q_1+q_3p\ne0$, ließe sich $L_2/L_3$ als Quotient algebraischer Zahlen schreiben, im Widerspruch zu seiner Transzendenz. Also gilt $q_1+q_3p=0$. Da $L_3\ne0$, gilt ebenso $q_2+q_4p=0$. Die Irrationalität von $p$ erzwingt $q_1=q_2=q_3=q_4=0$. Die vier Zahlen sind somit über $\mathbb Q$ linear unabhängig.
 
 Nach der Schanuel-Vermutung hat nun der Körper
 
-$$
+```math
 K=\mathbb Q(L_2,L_3,pL_2,pL_3,2,3,2^p,3^p)
-$$
+```
 
 Transzendenzgrad mindestens 4 über $\mathbb Q$. Aus der Annahme, dass $p$ algebraisch sei, folgt jedoch, dass das Hinzufügen von $p$ den Transzendenzgrad nicht erhöht. In dem entsprechend erweiterten Körper genügen $L_2,L_3,2^p,3^p$ als zusätzliche Erzeuger.
 
 Außerdem gilt aufgrund der Definitionsgleichung
 
-$$
+```math
 (2^p)^2+3^p-(3^p)^2=0.
-$$
+```
 
 Dies ist eine nichttriviale polynomiale Relation zwischen $2^p$ und $3^p$. Diese beiden Elemente können also höchstens einen zum Transzendenzgrad beitragen. Zusammen mit $L_2$ und $L_3$ erhalten wir
 
-$$
+```math
 \mathrm{trdeg}_{\mathbb Q}K\le3.
-$$
+```
 
 Das widerspricht der unteren Schranke 4. Unter der Schanuel-Annahme kann $p$ somit nicht algebraisch sein, und ist folglich transzendent. $\square$
 
@@ -308,29 +308,29 @@ Das widerspricht der unteren Schranke 4. Unter der Schanuel-Annahme kann $p$ som
 
 Wir definieren auf den nichtnegativen reellen Zahlen
 
-$$
+```math
 T(x)=\left(\frac23x\right)^p.
-$$
+```
 
 Die inverse Funktion ist
 
-$$
+```math
 T^{-1}(y)=\frac32y^{1/p}.
-$$
+```
 
 Die Funktionen sind streng monoton und gegenseitig invers. Sie verwandeln nicht lediglich einzelne Symbole, sondern sämtliche Zahlenwerte stufenlos. Die klassische Koordinate eines Pippi-Elements ist $T(x)$; die Beschriftung $x$ auf der Ausgangszahlengeraden bleibt dennoch erhalten.
 
 Es gilt für die Addition
 
-$$
+```math
 T(a\oplus b)=\left(\frac23\right)^p(a^p+b^p)=T(a)+T(b).
-$$
+```
 
 Für die Multiplikation gilt entsprechend
 
-$$
+```math
 T(a\circledast b)=\left(\frac23\cdot\frac23ab\right)^p=\left(\frac23a\right)^p\left(\frac23b\right)^p=T(a)T(b).
-$$
+```
 
 Diese beiden Identitäten sind die Grundlage des gesamten Gedankenexperiments. Ein Ausdruck wird in klassische Koordinaten übersetzt, konventionell ausgewertet und anschließend rücktransformiert.
 
@@ -338,35 +338,35 @@ Diese beiden Identitäten sind die Grundlage des gesamten Gedankenexperiments. E
 
 Die ursprüngliche Potenzformel auf nichtnegativen Zahlen allein erlaubt keine beliebigen negativen Ergebnisse. Für einen Wissenschaftsrechner ist das unpraktisch. Eine bijektive Erweiterung verwendet deshalb die Vorzeichenfunktion:
 
-$$
+```math
 \boxed{T(x)=\mathrm{sgn}(x)
 \left(\frac{2|x|}{3}\right)^p,\quad x\in\mathbb R.}
-$$
+```
 
 Mit $\mathrm{sgn}(0)=0$ gilt für die inverse Abbildung
 
-$$
+```math
 \boxed{U(y)=T^{-1}(y)=\frac32\mathrm{sgn}(y)|y|^{1/p}.}
-$$
+```
 
 Diese beiden Abbildungen sind auf der gesamten reellen Zahlengeraden stetig, streng monoton und bijektiv. Damit können alle vier Grundoperationen einheitlich definiert werden:
 
-$$
+```math
 a\oplus b=U(T(a)+T(b)),\qquad a\ominus b=U(T(a)-T(b)).
-$$
+```
 
-$$
+```math
 a\circledast b=U(T(a)T(b)),\qquad a\oslash b=U(T(a)/T(b)),\quad b\ne0.
-$$
+```
 
 Die Multiplikation vereinfacht sich auch bei negativen Werten zu $\tfrac23ab$, die Division zu $\tfrac{3a}{2b}$. Das additive Inverse von $a$ ist weiterhin $-a$, weil $T$ und $U$ ungerade Funktionen sind.
 
 Für die Addition kann außerdem die direkte Formel mit vorzeichenbehafteten Potenzen angegeben werden. Mit $s(x)=\mathrm{sgn}(x)|x|^p$ gilt
 
-$$
+```math
 a\oplus b=\mathrm{sgn}(s(a)+s(b))
 |s(a)+s(b)|^{1/p}.
-$$
+```
 
 Die skalierenden Faktoren heben sich dort auf. Subtraktion ist die Addition des gewöhnlichen negativen Zahlenwertes. So ergibt sich $4\ominus4=0$, und es ist beispielsweise $3\ominus9=-4$, da $4\oplus3=9$ gilt.
 
@@ -409,9 +409,9 @@ In der linken Teilabbildung wird die Eingabe 2 an der blauen Kurve auf etwa 1,23
 
 In der rechten Teilabbildung liest man den gleichen klassischen Wert als horizontale Eingabe der inversen Funktion. Der zugehörige Punkt liegt auf Höhe 4. Die Gleichung lautet deshalb exakt
 
-$$
+```math
 2\circledast3=U(T(2)\cdot T(3))=4.
-$$
+```
 
 Das Diagramm illustriert, warum der scheinbar ungewöhnliche Rechenwert kein Widerspruch zur klassischen Mathematik ist. Es werden nicht 2 und 3 gewöhnlich multipliziert, sondern ihre transformierten Koordinaten. Erst die Rücktransformation liefert die Ausgabe 4. Würde man die gleichen Schritte für die Addition anwenden, ersetzte man dazwischen das klassische Produkt durch die Summe.
 
@@ -421,18 +421,18 @@ Die inverse Kurve ist in einem gemeinsamen numerischen Koordinatensystem die Spi
 
 Für Punkte oder Vektoren in der Ebene wird die Transformation komponentenweise angewendet:
 
-$$
+```math
 \Phi(x,y)=(T(x),T(y)),\qquad
 \Phi^{-1}(u,v)=(U(u),U(v)).
-$$
+```
 
 Definiert man Addition und Multiplikation mit Skalaren komponentenweise gemäß der Pippi-Arithmetik, dann lässt sich die klassische Vektorraumstruktur auf die Pippi-Ebene übertragen. $\Phi$ respektiert diese Operationen; es ist hingegen keine lineare Abbildung bezüglich der unveränderten gewöhnlichen Vektorraumoperationen.
 
 Eine kontinuierliche Veranschaulichung des Übergangs erhält man durch die grafische Interpolation
 
-$$
+```math
 M_\alpha(x)=(1-\alpha)x+\alpha T(x),\qquad 0\le\alpha\le1.
-$$
+```
 
 Auf die Ebene angewendet ist $\Phi_\alpha(x,y)=(M_\alpha(x),M_\alpha(y))$. Die Endpunkte entsprechen der unveränderten Pippi-Darstellung ($\alpha=0$) und den klassischen Koordinaten ($\alpha=1$). Die Zwischenzustände sind eine Visualisierung, keine zusätzlichen Pippi-Rechensysteme. Aufgrund der Stetigkeit, strengen Monotonie und beidseitigen Unbeschränktheit von $M_\alpha$ ist jeder dieser Zwischenzustände als Koordinatentransformation stetig und invertierbar.
 
@@ -444,9 +444,9 @@ Das blaue Gitter repräsentiert ganzzahlige Linien der Ausgangskoordinaten. Vert
 
 Für $x\ne0$ gilt
 
-$$
+```math
 T'(x)=p\left(\frac23\right)^p|x|^{p-1}.
-$$
+```
 
 Da $p<1$ ist, wächst diese Ableitung in der Nähe von null stark an und nimmt mit wachsendem Abstand vom Ursprung ab. Kleine Abstandsintervalle nahe null können lokal gedehnt werden, weiter außen werden sie zunehmend gestaucht. Das ist eine Aussage über lokale Ableitungen, nicht darüber, dass jedes ganze Einheitsintervall nahe null größer werden müsste. Die gezeigten Gitterzellen sind insbesondere nicht mehr gleich groß.
 
@@ -454,23 +454,23 @@ Da $p<1$ ist, wächst diese Ableitung in der Nähe von null stark an und nimmt m
 
 Die Pippi-Einheit ist $1_P=U(1)=1{,}5$. Der Pippi-Einheitskreis ist die Menge der Punkte, für die
 
-$$
+```math
 \mathrm{Pow}_P(x,2)\oplus
 \mathrm{Pow}_P(y,2)=1_P
-$$
+```
 
 gilt. Anwenden von $T$ ergibt
 
-$$
+```math
 T(x)^2+T(y)^2=1.
-$$
+```
 
 Die Koordinaten des klassischen Bildes liegen also exakt auf dem gewöhnlichen Einheitskreis. In Pippi-Koordinaten lautet dieselbe Bedingung
 
-$$
+```math
 \left|\frac{2x}{3}\right|^{2p}
 +\left|\frac{2y}{3}\right|^{2p}=1.
-$$
+```
 
 Diese Kurve ist eine Superellipse mit dem Exponenten $2p\approx1{,}463548$. Ihre Achsenschnittpunkte sind $(\pm1{,}5,0)$ und $(0,\pm1{,}5)$, weil der Pippi-Radius eine Einheit beträgt. Die violette Kurve in Abbildung 2 geht im Verlauf der Transformation in einen gewöhnlichen Kreis mit Radius 1 über.
 
@@ -478,15 +478,15 @@ Diese Kurve ist eine Superellipse mit dem Exponenten $2p\approx1{,}463548$. Ihre
 
 Eine Pippi-Gerade mit den Pippi-Koeffizienten $a,b,c$ erfüllt
 
-$$
+```math
 (a\circledast x)\oplus(b\circledast y)=c.
-$$
+```
 
 Im klassischen Koordinatensystem $(u,v)=\Phi(x,y)$ wird daraus
 
-$$
+```math
 T(a)u+T(b)v=T(c).
-$$
+```
 
 Die orange Kurve in der Abbildung ist konkret das Urbild der klassischen Geraden $v=0{,}65u+0{,}25$. Sie ist in gewöhnlichen Ausgangskoordinaten im Allgemeinen gekrümmt, aber eine Gerade im übertragenen algebraischen Sinn. Nach der vollständigen Hinabbildung ist sie euklidisch geradlinig. Pippi-Geraden durch den Ursprung bleiben auch geometrisch gerade, weil die vorzeichenbehaftete Potenzabbildung für positive Skalare homogen ist.
 
@@ -510,15 +510,15 @@ Damit veranschaulicht Abbildung 2 den Unterschied zwischen algebraischer Struktu
 
 Die Struktur
 
-$$
+```math
 \mathcal P=(\mathbb R,\oplus,\circledast,<)
-$$
+```
 
 ist mit den oben definierten Operationen ein angeordneter Körper. Der Beweis ergibt sich aus dem Transport der Körperstruktur über $T$. Die Abbildung
 
-$$
+```math
 T:\mathcal P\longrightarrow(\mathbb R,+,\cdot,<)
-$$
+```
 
 ist bijektiv, erhält Addition und Multiplikation und ist streng monoton. Alle Körper- und Ordnungsaxiome werden deshalb übernommen. Das ist eine allgemeine mathematische Konstruktion, die häufig als Transport von Struktur bezeichnet wird.
 
@@ -542,24 +542,24 @@ Auf den nichtnegativen reellen Zahlen allein liegt dagegen nur eine Halbringstru
 
 Für beliebige reelle $a,b,c$ gilt
 
-$$
+```math
 T(a\circledast(b\oplus c))=T(a)(T(b)+T(c)).
-$$
+```
 
-$$
+```math
 T(a)(T(b)+T(c))=T(a)T(b)+T(a)T(c).
-$$
+```
 
-$$
+```math
 T(a)T(b)+T(a)T(c)=T((a\circledast b)\oplus(a\circledast c)).
-$$
+```
 
 Da $T$ injektiv ist, folgt
 
-$$
+```math
 a\circledast(b\oplus c)
 =(a\circledast b)\oplus(a\circledast c).
-$$
+```
 
 Anstelle aufwendiger Einzelfallprüfungen reicht es aus, die Strukturtreue und Bijektivität der Transformation nachzuweisen. Das verdeutlicht den mathematischen Vorteil des gewählten Ansatzes.
 
@@ -567,9 +567,9 @@ Anstelle aufwendiger Einzelfallprüfungen reicht es aus, die Strukturtreue und B
 
 Die interne Zahl eins ist $\mathbf1_P=U(1)=1{,}5$. Die interne Zahl zwei entsteht durch Addition zweier Einselemente:
 
-$$
+```math
 \mathbf2_P=\mathbf1_P\oplus\mathbf1_P=U(2).
-$$
+```
 
 Allgemein ist die interne natürliche Zahl $\mathbf n_P=U(n)=\tfrac32n^{1/p}$. Sie ist von der gewöhnlichen Beschriftung $n$ verschieden, sofern nicht zufällig Gleichheit vorliegt.
 
@@ -590,9 +590,9 @@ Die gewählte Multiplikation zwingt den Faktor $2/3$, solange wir die Familie $k
 
 Setzen wir für $u>0$ die Funktion $F(u)=T(1{,}5u)$, dann folgt
 
-$$
+```math
 F(uv)=F(u)F(v).
-$$
+```
 
 Eine positive stetige multiplikative Funktion dieser Form lässt sich mit $F(u)=u^p$ beschreiben: Der Logarithmus $H(t)=\ln F(e^t)$ erfüllt die additive Cauchy-Gleichung $H(s+t)=H(s)+H(t)$, und Stetigkeit erzwingt $H(t)=pt$. Strenge Monotonie bedeutet $p>0$. Die Bedingung $4\oplus3=9$ legt diesen Exponenten eindeutig fest.
 
@@ -616,41 +616,41 @@ Für verschachtelte Ausdrücke verwenden wir dieselbe Operatorrangfolge wie sons
 
 Betrachten wir den Ausdruck
 
-$$
+```math
 (3\circledast5)\oplus
 6\circledast(7\circledast8).
-$$
+```
 
 Die Multiplikationsschritte ergeben
 
-$$
+```math
 3\circledast5=10,
 \qquad 7\circledast8=\frac{112}{3},
-$$
+```
 
-$$
+```math
 6\circledast\frac{112}{3}=\frac{448}{3}.
-$$
+```
 
 Nun erfolgt die Pippi-Addition:
 
-$$
+```math
 10\oplus\frac{448}{3}
 =\left(10^p+\left(\frac{448}{3}\right)^p\right)^{1/p}
 \approx178{,}249125206.
-$$
+```
 
 Die klassische Vergleichsrechnung mit denselben beschrifteten Zahlen ist
 
-$$
+```math
 (3\cdot5)+6(7\cdot8)=351.
-$$
+```
 
 Das Ergebnis 351 ist nicht die klassische Koordinate des Pippi-Ergebnisses. Die **isomorphe** klassische Rechnung lautet vielmehr
 
-$$
+```math
 (T(3)T(5))+T(6)(T(7)T(8)).
-$$
+```
 
 Erst die anschließende Anwendung von $U$ auf ihren Wert liefert das Pippi-Ergebnis. Vergleichsrechnung und Koordinatenrechnung sind daher im Taschenrechner getrennt dargestellt.
 
@@ -660,9 +660,9 @@ Die Pippi-Division ist die Umkehrung des Pippi-Produkts. Zum Beispiel gilt $6\os
 
 Der wissenschaftliche Rechner definiert das Prozentzeichen als übertragene klassische Funktion $f(y)=y/100$. Also
 
-$$
+```math
 a\%_P=U(T(a)/100).
-$$
+```
 
 Diese Konvention unterscheidet sich von einer gewöhnlichen Division des beschrifteten Zahlenwertes durch 100 und auch von einer Pippi-Division durch einen Nenner, der mit 100 beschriftet ist. Eine vollständig übertragene Division durch die klassische Zahl 100 entspricht der Pippi-Division durch das Element $U(100)$.
 
@@ -672,16 +672,16 @@ Diese Konvention unterscheidet sich von einer gewöhnlichen Division des beschri
 
 Bei Potenzen müssen zwei Interpretationen getrennt werden. Zunächst ist ein Exponent $n$ eine gewöhnliche natürliche Anzahl von Faktoren. Wiederholte Pippi-Multiplikation liefert für $n\ge1$
 
-$$
+```math
 \boxed{\mathrm{Pow}_P(a,n)=
 \left(\frac23\right)^{n-1}a^n.}
-$$
+```
 
 Bei $n=0$ wird das leere Produkt als $\mathbf1_P=1{,}5$ definiert, für $a\ne0$. Negative ganze Exponenten entsprechen der wiederholten Multiplikation des Pippi-Inversen. Der Rechner verwendet allgemein
 
-$$
+```math
 \mathrm{Pow}_P(a,n)=U(T(a)^n),
-$$
+```
 
 soweit die reelle gewöhnliche Potenz definiert ist. Insbesondere dient ein nichtganzzahliger, gewöhnlicher Exponent bei positiver Basis als kontinuierliche Erweiterung. $0^0$ und negative Potenzen von null werden in der Implementierung als nicht definiert behandelt.
 
@@ -701,15 +701,15 @@ Im Rechner steht das Zeichen `^` für diese Anzahl-Interpretation. Es ist rechts
 
 Alternativ kann der Exponent selbst als Pippi-Element verstanden werden. Dann wird er zusätzlich mit $T$ transformiert:
 
-$$
+```math
 \boxed{\mathrm{Pow}_{PP}(a,b)=U(T(a)^{T(b)}).}
-$$
+```
 
 Der Rechner nennt diese Operation `powp(a;b)`. Damit ist zum Beispiel
 
-$$
+```math
 \mathrm{Pow}_{PP}(a,U(2))=\mathrm{Pow}_P(a,2).
-$$
+```
 
 Ein Benutzer darf daher nicht erwarten, dass `powp(3;2)` dasselbe ergibt wie `3^2`: Die gewöhnliche Beschriftung 2 ist nicht das interne Pippi-Element $U(2)$. Für eine vollständig strukturtreue Version von $x^y$ ist diese zusätzliche Transformation des zweiten Arguments wesentlich.
 
@@ -717,16 +717,16 @@ Ein Benutzer darf daher nicht erwarten, dass `powp(3;2)` dasselbe ergibt wie `3^
 
 Die $n$-te Wurzel mit gewöhnlichem positivem Grad $n$ ist die Umkehrung der entsprechenden Potenz auf ihrem jeweiligen Definitionsbereich:
 
-$$
+```math
 \mathrm{Root}_P(a,n)=U(\sqrt[n]{T(a)}).
-$$
+```
 
 Für $a\ge0$ und $n>0$ erhält man
 
-$$
+```math
 \boxed{\mathrm{Root}_P(a,n)=
 \sqrt[n]{\left(\frac32\right)^{n-1}a}.}
-$$
+```
 
 Für ungerade ganzzahlige Grade kann die Wurzel auf negative Zahlen erweitert werden. Bei geraden Graden ist die Wurzel negativer Zahlen im reellen Zahlensystem nicht definiert; gerade Potenzen besitzen dabei auch keine zweiseitig eindeutige Umkehrfunktion auf ganz $\mathbb R$.
 
@@ -744,19 +744,19 @@ Die Funktionen `sqrt(a)`, `cbrt(a)` und `root(a;n)` verwenden feste oder gewöhn
 
 Die Fakultät veranschaulicht erneut den Unterschied zwischen einer gewöhnlichen Anzahl und einem Pippi-Element. Eine natürliche Konstruktion multipliziert die gewöhnlich beschrifteten Zahlen 1 bis $n$ mit der Pippi-Multiplikation:
 
-$$
+```math
 \mathrm{FactN}_P(n)
 =1\circledast2\circledast\cdots\circledast n
 =\left(\frac23\right)^{n-1}n!
-$$
+```
 
 für gewöhnliche ganze $n\ge1$, und $\mathrm{FactN}_P(0)=1{,}5$. So gilt $3!_P=8/3$, denn $1\circledast2=4/3$, und $(4/3)\circledast3=8/3$.
 
 Die vollständig übertragene Fakultät ist dagegen
 
-$$
+```math
 \mathrm{Fact}_P(a)=U(T(a)!),
-$$
+```
 
 wobei $T(a)$ eine nichtnegative ganze Zahl sein muss. Beim internen Element $U(3)$ beträgt das Ergebnis $U(6)\approx17{,}356726$. Die beiden Funktionen besitzen unterschiedliche Definitionsbereiche und dürfen nicht verwechselt werden. Der Rechner bietet beide: `n!` beziehungsweise `factn(n)` für gewöhnlich beschriftete Faktoren, `fact(a)` für die transportierte klassische Fakultät.
 
@@ -766,10 +766,10 @@ wobei $T(a)$ eine nichtnegative ganze Zahl sein muss. Beim internen Element $U(3
 
 Für jede klassische reelle Funktion $f:D\subseteq\mathbb R^k\to\mathbb R$ definieren wir den Pippi-Gegenpart
 
-$$
+```math
 \boxed{f_P(x_1,\ldots,x_k)=
  U(f(T(x_1),\ldots,T(x_k))).}
-$$
+```
 
 Der Definitionsbereich wird dabei ebenfalls transformiert: Eine Eingabekombination ist zulässig, wenn die transformierten Werte im ursprünglichen klassischen Definitionsbereich liegen. Funktionen übernehmen dadurch ihre Kompositionsbeziehungen. Wenn $g$ die inverse Funktion von $f$ ist, gilt auf den entsprechenden Definitionsbereichen auch $g_P(f_P(x))=x$.
 
@@ -779,16 +779,16 @@ Der Vorteil dieser Regel liegt darin, dass nicht für jede wissenschaftliche Fun
 
 Die übertragenen Funktionen sind
 
-$$
+```math
 \exp_P(x)=U(e^{T(x)}),\qquad
 \ln_P(x)=U(\ln(T(x))).
-$$
+```
 
 Der Logarithmus setzt $T(x)>0$ beziehungsweise $x>0$ voraus. Es gilt $\ln_P(\exp_P(x))=x$ für reelle $x$. Auch die bekannte Exponentialgleichung überträgt sich:
 
-$$
+```math
 \exp_P(a\oplus b)=\exp_P(a)\circledast\exp_P(b).
-$$
+```
 
 Die klassische Eulersche Zahl $e$ wird im Pippi-Körper zum Element $e_P=U(e)\approx5{,}882650$. Demnach ist $\exp_P(\mathbf1_P)=e_P$ und $\exp_P(0)=\mathbf1_P=1{,}5$.
 
@@ -798,23 +798,23 @@ Der Zehnerlogarithmus und Zweierlogarithmus sind jeweils $U(\log_{10}(T(x)))$ un
 
 Für den Sinus gilt beispielsweise
 
-$$
+```math
 \sin_P(x)=U(\sin(T(x))).
-$$
+```
 
 Analog werden Kosinus, Tangens und die inversen trigonometrischen Funktionen übertragen. Die Konstante $\pi_P=U(\pi)\approx7{,}169148$ ist der Pippi-Gegenpart der Kreiszahl. Ein Winkel von klassisch $\pi/2$ entspricht dem Element $U(\pi/2)$, nicht der konventionellen Zahl $\pi/2$ als Pippi-Eingabe.
 
 Damit ergibt sich
 
-$$
+```math
 \sin_P(U(\pi/2))=U(1)=1{,}5.
-$$
+```
 
 Der Pippi-Sinus ist also auf die beschrifteten Werte von -1,5 bis 1,5 beschränkt; seine klassische Koordinate bleibt im Intervall $[-1,1]$. Der bekannte trigonometrische Satz wird zu
 
-$$
+```math
 \sin_P(x)^2_P\oplus\cos_P(x)^2_P=\mathbf1_P.
-$$
+```
 
 Die quadrierten Werte sind hier mit Pippi-Multiplikation berechnet. Die rechte Seite ist das Pippi-Einselement und nicht die gewöhnliche 1.
 
@@ -832,21 +832,21 @@ Die übertragene Signumfunktion liefert unter anderem $\mathbf1_P$ statt der gew
 
 Eine Pippi-lineare Gleichung lautet
 
-$$
+```math
 a\circledast x\oplus b=c.
-$$
+```
 
 Für $a\ne0$ folgt
 
-$$
+```math
 x=(c\ominus b)\oslash a.
-$$
+```
 
 Alternativ kann sie in klassischen Koordinaten gelöst werden. Mit $z=T(x)$ ergibt sich
 
-$$
+```math
 T(a)z+T(b)=T(c).
-$$
+```
 
 Die klassische Lösung $z$ wird mit $U$ in den Pippi-Zahlenwert zurückübersetzt. Falls $a=0$, ergeben sich die üblichen degenerierten Fälle: Entweder sind alle Werte Lösungen oder kein Wert erfüllt die Gleichung.
 
@@ -854,23 +854,23 @@ Die klassische Lösung $z$ wird mit $U$ in den Pippi-Zahlenwert zurückübersetz
 
 Für
 
-$$
+```math
 a\circledast x^2_P\oplus b\circledast x\oplus c=0
-$$
+```
 
 entsteht die klassische quadratische Gleichung
 
-$$
+```math
 T(a)z^2+T(b)z+T(c)=0.
-$$
+```
 
 Die Diskriminante in den klassischen Koordinaten entscheidet über die Anzahl reeller Lösungen. Durch Rücktransformation erhält man die Pippi-Lösungen. Der wissenschaftliche Rechner verwendet eine numerisch günstigere Variante der quadratischen Lösungsformel, um Auslöschung bei stark unterschiedlich großen Lösungen zu reduzieren.
 
 Beispielsweise lautet die Gleichung mit $a=1{,}5$, $b=0$, $c=-6$:
 
-$$
+```math
 x^2_P\oplus(-6)=0.
-$$
+```
 
 Da $1{,}5$ die Pippi-Einheit ist, vereinfacht sie sich zu $x\circledast x=6$. Beide reellen Lösungen sind $x=3$ und $x=-3$. Die klassische Gleichung mit denselben gewöhnlich beschrifteten Koeffizienten wäre dagegen $1{,}5x^2-6=0$ und hätte die Lösungen $\pm2$.
 
@@ -880,27 +880,27 @@ Da $1{,}5$ die Pippi-Einheit ist, vereinfacht sie sich zu $x\circledast x=6$. Be
 
 Für eine Matrix $A=(a_{ij})$ definieren wir
 
-$$
+```math
 \mathcal T(A)=(T(a_{ij})).
-$$
+```
 
 Die Transformation der Einträge ist hier nicht mit der üblichen Matrixfunktion im Sinne einer Spektralzerlegung zu verwechseln. Sie ist komponentenweise. Addition und Matrizenprodukt werden mit den Pippi-Operationen auf den Einträgen definiert. Dann gilt
 
-$$
+```math
 \mathcal T(A\oplus B)=\mathcal T(A)+\mathcal T(B),
-$$
+```
 
-$$
+```math
 \mathcal T(A\circledast B)=\mathcal T(A)\mathcal T(B),
-$$
+```
 
 wobei das zweite Produkt das gewöhnliche Matrizenprodukt in klassischen Koordinaten bezeichnet.
 
 Die Pippi-Einheitsmatrix besitzt 1,5 auf der Hauptdiagonale und 0 außerhalb der Diagonale. Sie wird durch $\mathcal T$ auf die klassische Einheitsmatrix abgebildet. Entsprechend lassen sich Inverse, Determinanten und Transposition übertragen.
 
-$$
+```math
 \det_P(A)=U(\det(\mathcal T(A))).
-$$
+```
 
 Der Rang unterscheidet sich von der Determinante: Er beschreibt eine Dimension, also eine gewöhnliche Anzahl. Daher wird der Rang nicht mit $U$ zurücktransformiert. Er ist invariant unter dem Körperisomorphismus.
 
@@ -908,17 +908,17 @@ Der Rang unterscheidet sich von der Determinante: Er beschreibt eine Dimension, 
 
 Das System
 
-$$
+```math
 \begin{pmatrix}2&1\\1&3\end{pmatrix}
 \circledast
 \begin{pmatrix}x_1\\x_2\end{pmatrix}
 =
 \begin{pmatrix}4\\9\end{pmatrix}
-$$
+```
 
 bezeichnet ein Matrizenprodukt im Pippi-Körper, das heißt, Produkte und Summen innerhalb der Matrixmultiplikation sind Pippi-Operationen. Die klassische Koordinatengleichung wird näherungsweise
 
-$$
+```math
 \begin{pmatrix}
 1{,}234318&0{,}743260\\
 0{,}743260&1{,}660680
@@ -926,15 +926,15 @@ $$
 \begin{pmatrix}z_1\\z_2\end{pmatrix}
 =
 \begin{pmatrix}2{,}049806\\3{,}710486\end{pmatrix}.
-$$
+```
 
 Nach der klassischen Lösung und komponentenweisen Rücktransformation erhält man
 
-$$
+```math
 \begin{pmatrix}x_1\\x_2\end{pmatrix}
 \approx
 \begin{pmatrix}0{,}475738417\\3{,}976971877\end{pmatrix}.
-$$
+```
 
 Die gewöhnliche Vergleichsrechnung mit den ursprünglichen Zahlen als klassischen Matrixeinträgen liefert $x_1=0{,}6$ und $x_2=2{,}8$. Die unterschiedlichen Lösungen belegen die Unterscheidung zwischen alternativer Algebra und gewöhnlicher Arithmetik mit denselben beschrifteten Werten.
 
@@ -944,10 +944,10 @@ Die Gauß-Jordan-Elimination kann genauso für rechteckige Matrizen angewendet w
 
 Bei der Rücktransformation muss die Darstellung der Linearkombinationen mit Pippi-Operationen erfolgen. Ist $z=z_0+\sum_i\lambda_iw_i$ die klassische Darstellung, gilt komponentenweise
 
-$$
+```math
 x=x_0\oplus\bigoplus_i t_i\circledast v_i,
 \qquad t_i=U(\lambda_i).
-$$
+```
 
 Die Werte $x_0, v_i$ sind die komponentenweisen Rücktransformationen der klassischen Vektoren. Die Anzahl der freien Parameter bleibt erhalten.
 
@@ -1078,9 +1078,9 @@ Die Formalisierung ist keine formal verifizierte Implementierung des HTML-Tasche
 
 Lean definiert zunächst die stetige streng fallende Funktion
 
-$$
+```math
 f(x)=(4/9)^x+(1/3)^x.
-$$
+```
 
 Aus dem Zwischenwertsatz wird ein Existenzsatz für eine Lösung im Intervall $(0,1)$ bewiesen. `Classical.choose` definiert $p$ aus diesem Existenzbeweis. Die Monotonie liefert die Eindeutigkeit, und durch algebraische Umformung ergibt sich die ursprüngliche Definitionsgleichung.
 
@@ -1193,9 +1193,9 @@ Die Ausgangsfrage lässt sich mit einer klaren mathematischen Unterscheidung bea
 
 Die skalierte Multiplikation
 
-$$
+```math
 a\circledast b=\frac23ab
-$$
+```
 
 und die über eine streng wachsende Potenztransformation definierte Addition erfüllen alle drei Pippi-Gleichungen. Der eindeutige Parameter innerhalb der gewählten Familie ist $p\approx0{,}731773941349524$. Durch die vorzeichenbehaftete Erweiterung auf $\mathbb R$ entsteht ein vollständiger angeordneter Körper, der mittels $T$ zur klassischen reellen Algebra isomorph ist.
 
