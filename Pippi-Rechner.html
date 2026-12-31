@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pippi-Rechner · Wissenschaftlich</title>
+<style>
+:root{color-scheme:light;--green:#173f34;--green2:#24634e;--ink:#203b35;--muted:#64736b;--cream:#fffdf6;--line:#dddcd0;--yellow:#f6cb65;--shadow:0 12px 35px #24362813}*{box-sizing:border-box}body{margin:0;background:#f2efe5;color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #c88030;outline-offset:2px}button:disabled{opacity:.55;cursor:not-allowed}main{width:min(1320px,100%);margin:0 auto;padding:34px 24px 48px}header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}.eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#846529}h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.04;margin:6px 0 8px;letter-spacing:-.055em}header p{margin:0;color:var(--muted)}.mark{width:72px;height:72px;border-radius:22px;background:var(--yellow);display:grid;place-items:center;transform:rotate(7deg);color:var(--green);font-size:38px;font-weight:800;flex:none}.toolbar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:18px}.tabs,.switch{display:flex;gap:5px;flex-wrap:wrap;background:#e6e5d9;padding:5px;border-radius:13px}.tabs button,.switch button{border:0;border-radius:9px;padding:9px 13px;color:var(--green);font-weight:750;background:transparent}.tabs button[aria-selected=true],.switch button[aria-pressed=true]{background:var(--green);color:white}.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:start}.panel{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);min-width:0}.calc{background:var(--green);color:#fffdf6;border:none}.modebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}.modebar .switch{background:#ffffff17}.modebar .switch button{color:#dbe7db;font-size:.86rem;padding:6px 12px}.modebar .switch button[aria-pressed=true]{background:var(--yellow);color:#263b32}.modebar .label{font-size:.78rem;color:#c5d6cd}.display{border-radius:15px;background:#102e27;padding:14px 16px;margin-bottom:13px}.display label{display:block;color:#a8c0b4;font-size:.8rem;margin-bottom:6px}.display input{width:100%;border:0;background:transparent;color:#fff4d3;font-size:clamp(1.05rem,3.5vw,1.55rem);padding:5px 0;caret-color:var(--yellow);font-variant-numeric:tabular-nums}.display input::placeholder{color:#9baea5}.result{display:block;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.2;font-weight:750;letter-spacing:-.04em;text-align:right;overflow-wrap:anywhere;min-height:1.3em;color:#fffdf7;margin-top:8px;font-variant-numeric:tabular-nums}.status{min-height:1.3em;font-size:.84rem;color:#c0d0c4;margin-top:6px}.status.error{color:#ffd4aa}.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.key{min-height:45px;border:0;border-radius:9px;background:#f9f6ec;color:#1c3e33;font-size:1.04rem;font-weight:690;transition:background .12s,transform .12s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 2px}.key:hover{background:#fff}.key:active{transform:translateY(2px)}.key.op{background:#d7e5d7;color:#184d3a;font-size:1.18rem}.key.sci{background:#c9d7c8;color:#184d3a;font-size:.95rem}.key.utility{background:#ffffff1a;color:#e2eee7;font-size:.87rem}.key.utility:hover{background:#ffffff2e}.key.equal{background:var(--yellow);color:#263b32;font-size:1.35rem}.key.equal:hover{background:#ffdf8a}.key.number{font-size:1.27rem}.hint{color:#b4c8bd;font-size:.78rem;margin:11px 0 0}.right{display:grid;gap:16px}h2{font-size:1.16rem;margin:0 0 13px;letter-spacing:-.025em}h3{font-size:.98rem;margin:0 0 8px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.metric{border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0}.metric.pippi{background:#ecf2e7;border-color:#cddcc9}.metric span{display:block;color:var(--muted);font-size:.76rem;font-weight:650}.metric strong{display:block;font-size:1.45rem;font-weight:780;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.metric small{display:block;font-size:.74rem;color:var(--muted);overflow-wrap:anywhere;margin-top:3px}.steps{border-top:1px solid var(--line);padding-top:13px}.steps ol{padding-left:22px;margin:6px 0 0;max-height:300px;overflow:auto}.steps li{padding:7px 0;overflow-wrap:anywhere}.steps li+li{border-top:1px dashed var(--line)}.formula{font-size:.83rem;color:var(--muted);display:block}.note{font-size:.83rem;color:var(--muted);margin:0}.examples,.actions{display:flex;flex-wrap:wrap;gap:7px}.example,.secondary{border:1px solid #d5dacb;background:#f8f6ea;color:var(--green);font-weight:680;border-radius:10px;padding:8px 11px;text-align:left}.example:hover,.secondary:hover{background:#f9e6ae;border-color:#d6b969}.conversion{background:#f4f1e5;border-radius:13px;padding:12px;margin-top:13px;font-size:.85rem;overflow-wrap:anywhere}.conversion p{margin:0 0 6px}.conversion p:last-child{margin:0}.math{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.rules{margin-top:19px}.rules summary{font-weight:750;cursor:pointer}.rules[open] summary{margin-bottom:14px}.rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rule{background:#f6f4ea;padding:11px 14px;border-radius:10px}.rule span{font-size:.79rem;color:var(--muted);display:block}.rule strong{font-size:.95rem;overflow-wrap:anywhere}.rules p{margin:12px 0 0;font-size:.85rem;color:var(--muted)}.field{display:grid;gap:5px;margin-bottom:14px}.field label{font-weight:700;font-size:.87rem}.field select,.field textarea,.field input{background:#fcfbf4;border:1px solid #c9cfc1;border-radius:10px;padding:10px;color:var(--ink);width:100%;min-width:0}.field textarea{font-family:ui-monospace,monospace;line-height:1.55;min-height:106px;resize:vertical}.fields2,.fields3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.fields3{grid-template-columns:repeat(3,minmax(0,1fr))}.primary{border:0;border-radius:10px;background:var(--green);color:white;padding:11px 16px;font-weight:750}.primary:hover{background:var(--green2)}.matrix-wrap{overflow:auto;max-width:100%;margin:7px 0 14px}.matrix-table{border-collapse:separate;border-spacing:0;border-left:2px solid #aeb8a6;border-right:2px solid #aeb8a6;font-variant-numeric:tabular-nums}.matrix-table td{text-align:right;padding:6px 10px;white-space:nowrap}.matrix-table tr:nth-child(odd){background:#f1f2e8}.matrix-result h3{margin-top:12px;margin-bottom:3px}.matrix-result h3:first-child{margin-top:0}.history-row{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:12px;background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0;width:100%;color:var(--ink);overflow-wrap:anywhere}.history-row span{min-width:0}.history-row strong{font-variant-numeric:tabular-nums}.section-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.section-top h2{margin:0}.small-btn{padding:5px 8px;font-size:.78rem}.muted{color:var(--muted)}.hidden,[hidden]{display:none!important}.subheading{font-weight:700;font-size:.82rem;margin:12px 0 6px;color:#c3d6c9}
+@media(max-width:850px){main{padding:24px 15px 32px}.layout{grid-template-columns:1fr;gap:15px}.panel{padding:17px;border-radius:18px}.mark{width:53px;height:53px;font-size:28px;border-radius:15px}.right{gap:15px}.key{min-height:43px}.rules{margin-top:15px}}@media(max-width:420px){.keys{gap:5px}.key{font-size:.85rem}.key.sci{font-size:.77rem}.key.number{font-size:1.1rem}.tabs button,.switch button{padding:7px 9px;font-size:.85rem}.compare,.rule-grid,.fields2{grid-template-columns:1fr}.fields3{gap:6px}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">Mathematik einmal anders</div><h1>Pippi-Rechner</h1><p>Wissenschaftlicher Taschenrechner · Pippi-Algebra und klassische Algebra</p></div><div class="mark" aria-hidden="true">⊛</div></header>
+<div class="toolbar"><nav class="tabs" role="tablist" aria-label="Rechnerbereiche"><button id="tab-scalar" role="tab" aria-selected="true" aria-controls="view-scalar" data-tab="scalar">Rechner</button><button id="tab-matrix" role="tab" aria-selected="false" aria-controls="view-matrix" data-tab="matrix">Matrizen &amp; LGS</button><button id="tab-equation" role="tab" aria-selected="false" aria-controls="view-equation" data-tab="equation">Gleichungen</button></nav><div class="switch" role="group" aria-label="Rechenmodus"><button id="mode-pippi" aria-pressed="true" data-mode="pippi">Pippi-Algebra</button><button id="mode-standard" aria-pressed="false" data-mode="standard">Klassisch</button></div></div>
+<section id="view-scalar" role="tabpanel" aria-labelledby="tab-scalar"><div class="layout"><section class="panel calc" aria-label="Wissenschaftlicher Taschenrechner">
+<div class="modebar"><span class="label">Winkelmaß (in klassischen Koordinaten)</span><div class="switch" role="group" aria-label="Winkelmaß"><button id="angle-rad" aria-pressed="true" data-angle="rad">RAD</button><button id="angle-deg" aria-pressed="false" data-angle="deg">DEG</button></div></div>
+<div class="display"><label for="expression" id="input-label">Pippi-Ausdruck</label><input id="expression" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="800" value="2⊛3" placeholder="z. B. sqrt(6)"><output id="result" class="result" aria-live="polite">4</output><div class="status" id="status" role="status"></div></div>
+<div class="keys" id="keys"></div>
+<p class="hint">Tastatur: + − * / ^ ! %, Enter, Esc. Dezimalpunkt oder -komma; Funktionsargumente mit Semikolon trennen (z. B. root(12;3)).</p>
+</section><div class="right">
+<section class="panel"><h2>Rechnung im Vergleich</h2><div class="compare"><div class="metric pippi"><span>Pippi-Algebra</span><strong id="pippi-value">4</strong><small id="pippi-expr">2 ⊛ 3</small></div><div class="metric"><span>Klassische Algebra (gleiche Syntax)</span><strong id="normal-value">6</strong><small id="normal-expr">2 × 3</small></div></div><div class="steps"><h3 id="steps-title">Pippi-Rechenweg</h3><div id="steps"></div></div><div class="conversion" id="conversion" hidden></div></section>
+<section class="panel"><h2>Beispiele ausprobieren</h2><div class="examples" id="examples"></div></section>
+<section class="panel"><div class="section-top"><h2>Verlauf</h2><button class="secondary small-btn" id="clear-history">Löschen</button></div><div id="history"><p class="note">Noch keine gespeicherte Berechnung. Mit = wird die aktuelle Rechnung übernommen.</p></div></section>
+</div></div></section>
+<section id="view-matrix" role="tabpanel" aria-labelledby="tab-matrix" hidden><div class="layout"><section class="panel"><h2>Matrizen und lineare Gleichungssysteme</h2><div class="field"><label for="matrix-op">Operation</label><select id="matrix-op"><option value="add">A + B</option><option value="sub">A − B</option><option value="mul">A × B (Matrizenprodukt)</option><option value="det">det(A)</option><option value="inverse">A⁻¹ (inverse Matrix)</option><option value="transpose">Aᵀ (transponieren)</option><option value="rank">Rang(A)</option><option value="scale">s · A (Skalarmultiplikation)</option><option value="solve" selected>A · x = b lösen</option></select></div>
+<div class="fields2"><div class="field"><label for="matrix-a">Matrix A</label><textarea id="matrix-a" spellcheck="false">2; 1
+1; 3</textarea></div><div class="field" id="matrix-b-field"><label for="matrix-b" id="matrix-b-label">Vektor b (eine Spalte)</label><textarea id="matrix-b" spellcheck="false">4
+9</textarea></div></div><div class="field" id="scalar-field" hidden><label for="matrix-scalar">Skalar s (Zahl)</label><input id="matrix-scalar" value="2"></div><p class="note">Eine Zeile pro Matrixzeile; Werte mit Semikolon oder Leerzeichen trennen. Dezimalkomma oder -punkt. Maximal 10 × 10; Rang ist eine dimensionsbezogene gewöhnliche Anzahl.</p><div class="actions" style="margin-top:14px"><button class="primary" id="matrix-calc">Berechnen</button><button class="secondary" id="matrix-example">Beispieldaten</button></div><p class="note" style="margin-top:12px">Bei linearen Systemen wird zwischen eindeutiger Lösung, keiner Lösung und freien Variablen unterschieden. Sehr schlecht konditionierte Matrizen können numerisch unzuverlässig sein.</p></section>
+<section class="panel matrix-result"><h2 id="matrix-result-title">Ergebnis</h2><div id="matrix-result" aria-live="polite"><p class="note">Berechne die Beispielmatrix oder gib eigene Werte ein.</p></div></section></div></section>
+<section id="view-equation" role="tabpanel" aria-labelledby="tab-equation" hidden><div class="layout"><section class="panel"><h2>Lineare und quadratische Gleichungen</h2><p class="note" id="equation-form">a ⊛ (x²) ⊕ b ⊛ x ⊕ c = 0. Die Potenz verwendet die gewöhnliche Anzahl 2.</p><div class="fields3" style="margin-top:14px"><div class="field"><label for="eq-a">a</label><input id="eq-a" value="1,5"></div><div class="field"><label for="eq-b">b</label><input id="eq-b" value="0"></div><div class="field"><label for="eq-c">c</label><input id="eq-c" value="-6"></div></div><div class="actions"><button class="primary" id="eq-calc">Lösen</button><button class="secondary" id="eq-example">Beispieldaten</button></div><p class="note" style="margin-top:13px">Bei a = 0 wird eine lineare Gleichung gelöst. Es werden reelle Lösungen sowie degenerierte Fälle angegeben.</p></section><section class="panel"><h2>Lösung und Rücktransformation</h2><div id="eq-result" aria-live="polite"><p class="note">Koeffizienten eingeben und Lösen wählen.</p></div></section></div></section>
+<details class="panel rules"><summary>Notation, Funktionsreferenz und mathematische Grundlagen</summary>
+<div class="rule-grid"><div class="rule"><span>Transformationsfunktion auf ℝ</span><strong>T(x) = sgn(x) · (2|x|/3)ᵖ</strong></div><div class="rule"><span>Umkehrfunktion</span><strong>T⁻¹(y) = 1,5 · sgn(y) · |y|¹⁄ᵖ</strong></div><div class="rule"><span>Pippi-Addition / Subtraktion</span><strong>a ⊕ b = T⁻¹(T(a) + T(b)); a ⊖ b analog</strong></div><div class="rule"><span>Pippi-Multiplikation / Division</span><strong>a ⊛ b = 2ab/3; a ⊘ b = 3a/(2b)</strong></div></div>
+<p>p = <strong id="parameter"></strong>; bestimmt durch 4ᵖ + 3ᵖ = 9ᵖ. Die Erweiterung auf alle reellen Zahlen verwendet die vorzeichenbehaftete Transformation. Null bleibt 0; die Pippi-Einheit ist 1,5.</p>
+<p><strong>Potenzen:</strong> a^n und root(a;n) verwenden den gewöhnlichen Zahlenwert n als Exponent bzw. Wurzelgrad. powp(a;b) und rootp(a;b) interpretieren den Exponenten bzw. Grad zusätzlich als Pippi-Zahl (T(b)). sqrt(a) und cbrt(a) verwenden die festen Grade 2 bzw. 3. Negative Basen sind für ganzzahlige Potenzen und ungerade ganzzahlige Wurzelgrade erlaubt; sonst gelten die reellen Definitionsbereiche.</p>
+<p><strong>Funktionen:</strong> sin, cos, tan, asin, acos, atan, atan2(y;x), sinh, cosh, tanh, asinh, acosh, atanh, exp, ln, log oder log10, log2, log(x;b), abs, floor, ceil, round, min, max, sign und rec (Kehrwert) werden durch T⁻¹(f(T(x))) übertragen; bei Funktionen mit mehreren Argumenten werden alle Argumente transformiert. Im DEG-Modus werden die transformierten Winkel in Grad gelesen. Hyperbelfunktionen bleiben winkelmaßunabhängig.</p>
+<p><strong>Fakultät:</strong> n! bzw. factn(n) multipliziert die gewöhnlich beschrifteten Faktoren 1 bis n mit der Pippi-Multiplikation (0! = 1,5). fact(x) ist die vollständig übertragene Fakultät, für ganzzahlige nichtnegative T(x). Im klassischen Modus sind beide Varianten n!. Prozent ist die vollständig übertragene Division durch 100 in klassischen Koordinaten. pi, e und one bezeichnen im aktiven System die jeweiligen Konstanten; ans und mem speichern den zuletzt übernommenen Zahlenwert. MC/MR/MS/M+/M− bedienen den flüchtigen Speicher.</p>
+<p><strong>Numerik:</strong> Die App verarbeitet reelle Gleitkommazahlen. Werte werden auf bis zu zwölf signifikante Stellen angezeigt; Gleichheits- und Rangtests nahe null verwenden Toleranzen. Definitionsfehler, Division durch null und Zahlenbereichsüberschreitungen werden gemeldet. Keine komplexen Zahlen, symbolische Algebra, Kurvendiskussion oder beliebige nichtlineare Gleichungssysteme.</p></details>
+</main>
+<script>
+"use strict";
+/* Pure numerical engine; no eval or external dependencies. */
+let lo=0,hi=1;for(let i=0;i<64;i++){const m=(lo+hi)/2;if((4/9)**m+(1/3)**m>1)lo=m;else hi=m;}const p=(lo+hi)/2;
+const T=x=>Math.sign(x)*Math.pow(Math.abs(x)*(2/3),p);
+const U=y=>Math.sign(y)*1.5*Math.pow(Math.abs(y),1/p);
+const finite=v=>{if(!Number.isFinite(v))throw Error("Nicht definiert im reellen Zahlenbereich oder Zahlenbereich überschritten.");return Object.is(v,-0)?0:v;};
+const norm=s=>s.replace(/[⊗⊛×]/g,"*").replace(/[⊘÷]/g,"/").replace(/⊕/g,"+").replace(/[⊖−]/g,"-").replace(/π/g,"pi").replace(/,/g,".");
+const syms={pippi:{"+":"⊕","-":"⊖","*":"⊛","/":"⊘"},standard:{"+":"+","-":"−","*":"×","/":"÷"}};
+const disp=(s,m)=>norm(s).replace(/[+*/-]/g,c=>syms[m][c]).replace(/\./g,",");
+const nf=new Intl.NumberFormat("de-DE",{maximumSignificantDigits:12,useGrouping:false}),sf=new Intl.NumberFormat("de-DE",{notation:"scientific",maximumSignificantDigits:12});
+function fmt(n){if(!Number.isFinite(n))return "–";if(n===0)return "0";return Math.abs(n)<1e-8||Math.abs(n)>=1e14?sf.format(n):nf.format(n);}
+const literal=n=>String(n).replace(".",",");
+function close(a,b){return Math.abs(a-b)<=8*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b));}
+function plainInt(n){const k=Math.round(n);return Number.isSafeInteger(k)&&Math.abs(n-k)<=8*Number.EPSILON*Math.max(1,Math.abs(n))?k:null;}
+function add(a,b,m){if(m==="standard")return finite(a+b);if(close(a,-b))return 0;const k=Math.max(Math.abs(a),Math.abs(b));if(!k)return 0;return finite(k*Math.sign(Math.sign(a)*(Math.abs(a)/k)**p+Math.sign(b)*(Math.abs(b)/k)**p)*Math.abs(Math.sign(a)*(Math.abs(a)/k)**p+Math.sign(b)*(Math.abs(b)/k)**p)**(1/p));}
+function arithmetic(op,a,b,m){if(op==="+")return add(a,b,m);if(op==="-")return add(a,-b,m);
+ if(op==="/"&&b===0)throw Error("Division durch null ist nicht definiert.");
+ if(op==="*")return finite(m==="pippi"?(a*(2/3))*b:a*b);
+ if(op==="/")return finite(m==="pippi"?(a/b)*1.5:a/b);
+ throw Error("Unbekannte Operation.");
+}
+function power(x,n){if(x===0&&n<=0)throw Error("0 hoch 0 und negative Potenzen von 0 sind nicht definiert.");if(x<0){const k=plainInt(n);if(k===null)throw Error("Negative Basis: Im reellen Rechner sind nur ganzzahlige Exponenten erlaubt.");n=k;}return finite(Math.pow(x,n));}
+function root(x,n){if(n===0)throw Error("Wurzelgrad darf nicht null sein.");if(x<0){const k=plainInt(n);if(k===null||Math.abs(k%2)!==1)throw Error("Aus einer negativen Zahl ist nur eine ungerade ganzzahlige Wurzel reell.");return -power(-x,1/k);}return power(x,1/n);}
+function factorial(n){const k=plainInt(n);if(k===null||k<0)throw Error("Fakultät: Eine nichtnegative ganze Zahl ist erforderlich.");if(k>170)throw Error("Fakultät außerhalb des darstellbaren Zahlenbereichs.");let v=1;for(let i=2;i<=k;i++)v*=i;return finite(v);}
+function factn(n,m){const k=plainInt(n);if(k===null||k<0)throw Error("Fakultät: Eine nichtnegative ganze Anzahl ist erforderlich.");if(m==="standard")return factorial(k);if(k>1000)throw Error("Fakultät außerhalb des darstellbaren Zahlenbereichs.");let v=1.5;for(let i=1;i<=k;i++)v=arithmetic("*",v,i,m);return v;}
+function parse(raw){
+ const s=norm(raw);if(s.length>800)throw Error("Ausdruck ist zu lang.");let pos=0,depth=0;
+ function ws(){while(pos<s.length&&/\s/.test(s[pos]))pos++;}
+ function eat(c){ws();if(s[pos]===c){pos++;return true;}return false;}
+ function guard(f){if(++depth>100)throw Error("Zu viele verschachtelte Ausdrücke.");const n=f();depth--;return n;}
+ function atom(){return guard(()=>{ws();if(eat("(")){const n=sum();if(!eat(")"))throw Error("Schließende Klammer fehlt.");return n;}
+ const num=s.slice(pos).match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/);if(num){pos+=num[0].length;return{type:"number",value:finite(Number(num[0]))};}
+ const name=s.slice(pos).match(/^[a-zA-Z][a-zA-Z0-9_]*/);if(name){pos+=name[0].length;const key=name[0].toLowerCase();if(eat("(")){const args=[];if(!eat(")")){do{args.push(sum());}while(eat(";"));if(!eat(")"))throw Error("Schließende Klammer fehlt oder Argumente nicht mit ; getrennt.");}return{type:"call",name:key,args};}return{type:"constant",name:key};}
+ throw Error("Zahl, Konstante oder Funktion erwartet.");});}
+ function post(){let a=atom();while(true){const op=eat("!")?"!":eat("%")?"%":null;if(!op)return a;a={type:"post",op,child:a};}}
+ function pow(){let a=post();if(eat("^"))a={type:"binary",op:"^",left:a,right:unary()};return a;}
+ function unary(){return guard(()=>{const op=eat("+")?"+":eat("-")?"-":null;if(op)return{type:"unary",op,child:unary()};return pow();});}
+ function product(){let a=unary();while(true){const op=eat("*")?"*":eat("/")?"/":null;if(!op)return a;a={type:"binary",op,left:a,right:unary()};}}
+ function sum(){let a=product();while(true){const op=eat("+")?"+":eat("-")?"-":null;if(!op)return a;a={type:"binary",op,left:a,right:product()};}}
+ if(!s.trim())throw Error("Gib eine Rechnung ein.");const r=sum();ws();if(pos!==s.length)throw Error("Unerwartetes Zeichen: "+s[pos]+" (Multiplikationszeichen ggf. explizit eingeben).");return r;
+}
+const scalarFunctions={sin:1,cos:1,tan:1,asin:1,acos:1,atan:1,atan2:2,sinh:1,cosh:1,tanh:1,asinh:1,acosh:1,atanh:1,exp:1,ln:1,log10:1,log2:1,abs:1,floor:1,ceil:1,round:1,min:0,max:0,sign:1,rec:1,fact:1};
+function classicCall(name,c,angle){
+ const [x,y]=c;const rad=angle==="deg"?Math.PI/180:1;
+ if(name==="log"){if(c.length<1||c.length>2)throw Error("log(x) oder log(x;b) erwartet.");if(x<=0||(c.length===2&&(y<=0||y===1)))throw Error("Logarithmus: Argument und Basis müssen positiv sein, Basis ≠ 1.");return c.length===1?Math.log10(x):Math.log(x)/Math.log(y);}
+ if(!(name in scalarFunctions)||!Object.hasOwn(scalarFunctions,name))throw Error("Unbekannte Funktion: "+name);
+ const n=scalarFunctions[name];if((n===0&&c.length<1)||(n!==0&&c.length!==n))throw Error("Falsche Anzahl an Argumenten für "+name+".");
+ if(name==="rec"){if(x===0)throw Error("Kehrwert von null ist nicht definiert.");return 1/x;}
+ if(name==="fact")return factorial(x);
+ if(name==="ln"){if(x<=0)throw Error("Logarithmus: Argument muss positiv sein.");return Math.log(x);}
+ if(name==="log2"||name==="log10"){if(x<=0)throw Error("Logarithmus: Argument muss positiv sein.");return Math[name](x);}
+ if(name==="sin"||name==="cos"||name==="tan"){const v=x*rad;if(name==="tan"&&Math.abs(Math.cos(v))<1e-14)throw Error("Tangens ist an dieser Stelle nicht definiert.");return Math[name](v);}
+ if(name==="asin"||name==="acos"||name==="atan")return Math[name](x)/rad;
+ if(name==="atan2"){if(x===0&&y===0)throw Error("atan2(0;0) ist nicht definiert.");return Math.atan2(x,y)/rad;}
+ return Math[name](...c);
+}
+function valueOfConstant(name,m,env){if(name==="ans"||name==="mem")return env[name]||0;const c={pi:Math.PI,e:Math.E,one:1};if(!Object.hasOwn(c,name))throw Error("Unbekannte Konstante: "+name);return m==="pippi"?finite(U(c[name])):c[name];}
+function evaluate(node,m,env,steps=[]){
+ const P=m==="pippi", to=P?T:x=>x,from=P?U:x=>x;
+ const record=(shown,cExpr,v,cValue)=>{steps.push({shown,cExpr,v,cValue});return v;};
+ if(node.type==="number")return node.value;
+ if(node.type==="constant"){const v=valueOfConstant(node.name,m,env);return P?record(node.name+" = "+fmt(v),node.name==="ans"||node.name==="mem"?"T("+fmt(v)+")":node.name+" (klassische Konstante)",v,to(v)):v;}
+ if(node.type==="unary"){const a=evaluate(node.child,m,env,steps),v=node.op==="-"?-a:a;return record(node.op+"("+fmt(a)+")",node.op+"("+fmt(to(a))+")",v,to(v));}
+ if(node.type==="post"){const a=evaluate(node.child,m,env,steps);if(node.op==="!") {const v=factn(a,m);return record(fmt(a)+"!",P?"((2/3)ⁿ · n!)ᵖ, n = "+fmt(a):"fact("+fmt(a)+")",v,to(v));}
+ const z=to(a)/100,v=finite(from(z));return record(fmt(a)+"%",fmt(to(a))+" / 100",v,z);}
+ if(node.type==="binary"){
+ const a=evaluate(node.left,m,env,steps),b=evaluate(node.right,m,env,steps),op=node.op;
+ if(op==="^"){const z=power(to(a),b),v=finite(from(z));return record(fmt(a)+" ^ "+fmt(b),fmt(to(a))+" ^ "+fmt(b)+" (Exponent als Anzahl)",v,z);}
+ const v=arithmetic(op,a,b,m);return record(fmt(a)+" "+syms[m][op]+" "+fmt(b),fmt(to(a))+" "+syms.standard[op]+" "+fmt(to(b)),v,to(v));
+ }
+ const args=node.args.map(a=>evaluate(a,m,env,steps)),name=node.name;
+ const arity=n=>{if(args.length!==n)throw Error(name+" erwartet "+n+" Argument(e).");};
+ let v,z,cExpr;
+ if(name==="pow"||name==="powp"){arity(2);const n=name==="powp"?to(args[1]):args[1];z=power(to(args[0]),n);v=finite(from(z));cExpr=fmt(to(args[0]))+" ^ "+fmt(n);}
+ else if(name==="sqrt"||name==="cbrt"||name==="root"||name==="rootp"){arity(name==="sqrt"||name==="cbrt"?1:2);const n=name==="sqrt"?2:name==="cbrt"?3:name==="rootp"?to(args[1]):args[1];z=root(to(args[0]),n);v=finite(from(z));cExpr="root("+fmt(to(args[0]))+"; "+fmt(n)+")";}
+ else if(name==="factn"){arity(1);v=factn(args[0],m);z=to(v);cExpr=P?"((2/3)ⁿ · n!)ᵖ, n = "+fmt(args[0]):"fact("+fmt(args[0])+")";}
+ else {const coords=args.map(to);z=finite(classicCall(name,coords,env.angle));v=finite(from(z));cExpr=name+"("+coords.map(fmt).join("; ")+")"+(["sin","cos","tan","asin","acos","atan","atan2"].includes(name)?" "+env.angle.toUpperCase():"");}
+ return record(name+"("+args.map(fmt).join("; ")+")",cExpr,v,z);
+}
+function safe(node,m,env){const steps=[];try{const value=finite(evaluate(node,m,env,steps));return{value,steps,coord:m==="pippi"?finite(T(value)):value};}catch(e){return{error:e.message,steps};}}
+function compileCoordinates(n,env){
+ const sub=x=>compileCoordinates(x,env),val=x=>evaluate(x,"pippi",env,[]);
+ if(n.type==="number")return fmt(T(n.value));
+ if(n.type==="constant")return n.name==="pi"?"π":n.name==="e"?"e":n.name==="one"?"1":fmt(T(valueOfConstant(n.name,"pippi",env)));
+ if(n.type==="unary")return n.op+"("+sub(n.child)+")";
+ if(n.type==="binary"){const b=n.op==="^"?fmt(val(n.right)):sub(n.right);return "("+sub(n.left)+" "+(syms.standard[n.op]||n.op)+" "+b+")";}
+ const count=x=>fmt(val(x));
+ if(n.type==="post")return n.op==="%"?"("+sub(n.child)+" / 100)":"((2/3)^"+count(n.child)+" · "+count(n.child)+"!)^p";
+ const a=n.args, name=n.name;
+ if(name==="pow"||name==="powp")return "("+sub(a[0])+" ^ "+(name==="powp"?sub(a[1]):count(a[1]))+")";
+ if(name==="root"||name==="rootp")return "root("+sub(a[0])+"; "+(name==="rootp"?sub(a[1]):count(a[1]))+")";
+ if(name==="factn")return "((2/3)^"+count(a[0])+" · "+count(a[0])+"!)^p";
+ return name+"("+a.map(sub).join("; ")+")";
+}
+/* Matrix and equation engine: classical algorithm in isomorphic coordinates. */
+function readNumber(s){if(!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?$/.test(s.trim()))throw Error("Ungültige Zahl: "+s);return finite(Number(s.replace(",",".")));}
+function parseMatrix(s){const rows=s.trim().split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>line.split(/[;\s]+/).map(readNumber));if(!rows.length||!rows[0].length||rows.some(r=>r.length!==rows[0].length)||rows.length>10||rows[0].length>10)throw Error("Rechteckige Matrix mit 1 bis 10 Zeilen und Spalten erwartet.");return rows;}
+const mapM=(A,f)=>A.map(r=>r.map(f)),shape=A=>[A.length,A[0].length],transpose=A=>A[0].map((_,j)=>A.map(r=>r[j])),identity=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?1:0));
+function dot(a,b){return finite(a.reduce((s,x,i)=>s+x*b[i],0));}
+function sameShape(A,B){if(A.length!==B.length||A[0].length!==B[0].length)throw Error("Matrizen müssen die gleiche Dimension haben.");}
+function square(A){if(A.length!==A[0].length)throw Error("Eine quadratische Matrix ist erforderlich.");}
+function gauss(A,B=null){const n=A.length,m=A[0].length,b=B?B[0].length:0;if(B&&B.length!==n)throw Error("Zeilenzahl von A und B muss gleich sein.");
+ // Row equilibration avoids treating small but independent rows as zero.
+ const R=A.map((row,i)=>{const scale=Math.max(...row.map(Math.abs));const full=[...row,...(B?B[i]:[])];return scale>0?full.map(x=>finite(x/scale)):full;});
+ const pivotCols=[];let z=0;const tol=1e-12;
+ for(let j=0;j<m&&z<n;j++){let k=z;for(let i=z+1;i<n;i++)if(Math.abs(R[i][j])>Math.abs(R[k][j]))k=i;if(Math.abs(R[k][j])<=tol)continue;[R[z],R[k]]=[R[k],R[z]];const q=R[z][j];for(let c=0;c<m+b;c++)R[z][c]=finite(R[z][c]/q);for(let i=0;i<n;i++){if(i===z)continue;const q=R[i][j];if(q===0)continue;for(let c=0;c<m+b;c++)R[i][c]=finite(R[i][c]-q*R[z][c]);R[i][j]=0;}R[z][j]=1;pivotCols.push(j);z++;}
+ for(const r of R)for(let j=0;j<m;j++)if(Math.abs(r[j])<=tol)r[j]=0;
+ return{R,pivotCols,rank:z,tol};
+}
+function determinant(A){square(A);const M=A.map(r=>r.slice());let det=1;const n=M.length;for(let i=0;i<n;i++){const scale=Math.max(...M[i].map(Math.abs));if(scale===0)return 0;det=finite(det*scale);M[i]=M[i].map(x=>x/scale);}
+ for(let j=0;j<n;j++){let k=j;for(let i=j+1;i<n;i++)if(Math.abs(M[i][j])>Math.abs(M[k][j]))k=i;if(Math.abs(M[k][j])<=1e-12)return 0;if(k!==j){[M[k],M[j]]=[M[j],M[k]];det=-det;}const q=M[j][j];det=finite(det*q);for(let i=j+1;i<n;i++){const f=M[i][j]/q;for(let c=j+1;c<n;c++)M[i][c]=finite(M[i][c]-f*M[j][c]);M[i][j]=0;}}return det;}
+function solve(A,B){if(B[0].length!==1)throw Error("b muss ein Spaltenvektor sein.");const{R,pivotCols,rank,tol}=gauss(A,B),m=A[0].length;let rhsScale=0;for(const r of R)rhsScale=Math.max(rhsScale,Math.abs(r[m]));
+ for(let i=rank;i<R.length;i++)if(Math.abs(R[i][m])>tol*rhsScale)return{kind:"none",R,rank};
+ const free=Array.from({length:m},(_,i)=>i).filter(i=>!pivotCols.includes(i));const x=Array(m).fill(0);pivotCols.forEach((j,i)=>x[j]=R[i][m]);const basis=free.map(j=>{const v=Array(m).fill(0);v[j]=1;pivotCols.forEach((k,i)=>v[k]=-R[i][j]);return v;});return{kind:free.length?"infinite":"unique",x,basis,free,R,rank};
+}
+function matrixCompute(A,B,s,op,m){const P=m==="pippi",to=P?T:x=>x,from=P?U:x=>x;const X=mapM(A,to),Y=B?mapM(B,to):null;let value,coord;
+ switch(op){
+ case"add":case"sub":sameShape(X,Y);coord=X.map((r,i)=>r.map((v,j)=>finite(op==="add"?v+Y[i][j]:v-Y[i][j])));break;
+ case"mul":if(X[0].length!==Y.length)throw Error("Spaltenzahl von A muss Zeilenzahl von B entsprechen.");coord=X.map(r=>transpose(Y).map(c=>dot(r,c)));break;
+ case"transpose":coord=transpose(X);break;
+ case"scale":coord=mapM(X,v=>finite(v*to(s)));break;
+ case"det":coord=determinant(X);value=finite(from(coord));break;
+ case"rank":coord=gauss(X).rank;value=coord;break;
+ case"inverse":square(X);{const g=gauss(X,identity(X.length));if(g.rank!==X.length)throw Error("Matrix ist singulär oder numerisch nicht invertierbar.");coord=g.R.map(r=>r.slice(X.length));}break;
+ case"solve":{const result=solve(X,Y);return{X,Y,coord:result,value:{...result,x:result.x?.map(v=>finite(from(v))),basis:result.basis?.map(v=>v.map(n=>finite(from(n)))),R:mapM(result.R,v=>finite(from(v)))}};}
+ default:throw Error("Unbekannte Matrixoperation.");
+ }
+ if(Array.isArray(coord))value=mapM(coord,v=>finite(from(v)));return{X,Y,coord,value,scale:to(s||0)};
+}
+function polynomial(a,b,c,m){const P=m==="pippi",to=P?T:x=>x,from=P?U:x=>x;let A=to(a),B=to(b),C=to(c);const coeff=[A,B,C];const scale=Math.max(Math.abs(A),Math.abs(B),Math.abs(C));if(scale===0)return{kind:"all",coeff};A/=scale;B/=scale;C/=scale;
+ if(A===0){if(B===0)return{kind:"none",coeff};const z=[finite(-C/B)];return{kind:"roots",coeff,z,x:z.map(from)};}
+ let D=B*B-4*A*C;if(Math.abs(D)<=8*Number.EPSILON*(B*B+Math.abs(4*A*C)))D=0;if(D<0)return{kind:"none",coeff};
+ let z;if(D===0)z=[finite(-B/(2*A))];else{const q=-.5*(B+(B>=0?1:-1)*Math.sqrt(D));z=[finite(q/A),finite(C/q)].sort((a,b)=>a-b);}return{kind:"roots",coeff,z,x:z.map(t=>finite(from(t)))};
+}
+/* User interface */
+const el=id=>document.getElementById(id),input=el("expression");
+let mode="pippi",angle="rad",ans=0,mem=0,history=[],last=null,activeTab="scalar";
+const keyDefs=[
+ ["MC","memclear","utility"],["MR","memrecall","utility"],["MS","memstore","utility"],["M+","memadd","utility"],["M−","memsub","utility"],["AC","clear","utility"],
+ ["sin","sin(","sci"],["cos","cos(","sci"],["tan","tan(","sci"],["sin⁻¹","asin(","sci"],["cos⁻¹","acos(","sci"],["tan⁻¹","atan(","sci"],
+ ["sinh","sinh(","sci"],["cosh","cosh(","sci"],["tanh","tanh(","sci"],["asinh","asinh(","sci"],["acosh","acosh(","sci"],["atanh","atanh(","sci"],
+ ["ln","ln(","sci"],["log","log(","sci"],["log₂","log2(","sci"],["exp","exp(","sci"],["π","pi","sci"],["e","e","sci"],
+ ["x²","^2","sci"],["xʸ","^","sci"],["√","sqrt(","sci"],["∛","cbrt(","sci"],["ⁿ√","root(","sci"],["powP","powp(","sci"],
+ ["rootP","rootp(","sci"],["n!","!","sci"],["factP","fact(","sci"],["1/x","rec(","sci"],["|x|","abs(","sci"],["%","%","sci"],
+ ["(", "(","utility"],[")",")","utility"],[";",";","utility"],["±","signwrap","utility"],["Ans","ans","utility"],["⌫","delete","utility"],
+ ["7","7","number"],["8","8","number"],["9","9","number"],["÷","/","op"],["floor","floor(","sci"],["ceil","ceil(","sci"],
+ ["4","4","number"],["5","5","number"],["6","6","number"],["×","*","op"],["round","round(","sci"],["sign","sign(","sci"],
+ ["1","1","number"],["2","2","number"],["3","3","number"],["−","-","op"],["min","min(","sci"],["max","max(","sci"],
+ ["0","0","number"],[",",",","number"],["=","equals","equal"],["+","+","op"],["atan2","atan2(","sci"],["one","one","sci"]
+];
+const keyButtons=[];
+for(const [label,code,cls] of keyDefs){const b=document.createElement("button");b.type="button";b.className="key "+cls;b.textContent=label;b.dataset.key=code;if(cls==="op")b.dataset.op=code;
+ const titles={memclear:"Speicher löschen",memrecall:"Speicher einfügen",memstore:"Ergebnis speichern",memadd:"Zum Speicher addieren",memsub:"Vom Speicher subtrahieren",clear:"Alles löschen",delete:"Zeichen löschen",equals:"Berechnen und speichern",signwrap:"Ausdruck negieren","powp(":"Vollständig übertragene Potenz","rootp(":"Vollständig übertragene Wurzel","fact(":"Vollständig übertragene Fakultät","^":"Potenz mit gewöhnlichem Exponenten","root(":"Wurzel mit gewöhnlichem Grad",one:"Multiplikative Einheit des aktiven Systems"};b.title=titles[code]||label;b.setAttribute("aria-label",b.title);
+ el("keys").append(b);keyButtons.push(b);}
+const examples=[["2*3","2 ⊛ 3 = 4"],["4+3","4 ⊕ 3 = 9"],["3^2","3² = 6"],["sqrt(6)","√ₚ6 = 3"],["3^3","3³ = 12"],["(3*5)+6*(7*8)","Klammerrechnung"],["ln(exp(3))","lnₚ(expₚ(3))"],["sin(pi/(one+one))","Sinus (π/2)"],["5!","Fakultät"]];
+for(const [expr,label]of examples){const b=document.createElement("button");b.className="example";b.textContent=label;b.addEventListener("click",()=>{setMode("pippi",false);input.value=disp(expr,mode);calculate();});el("examples").append(b);}
+function env(){return{angle,ans,mem};}
+function paragraph(parent,text,cls="note"){const q=document.createElement("p");q.className=cls;q.textContent=text;parent.append(q);return q;}
+function heading(parent,text){const h=document.createElement("h3");h.textContent=text;parent.append(h);}
+function showSteps(r){const host=el("steps");host.replaceChildren();if(r.error){paragraph(host,r.error);return;}if(!r.steps.length){paragraph(host,"Keine Rechenoperation erforderlich.");return;}const list=document.createElement("ol");
+ for(const s of r.steps){const li=document.createElement("li"),strong=document.createElement("strong");strong.textContent=s.shown+" ≈ "+fmt(s.v);li.append(strong);if(mode==="pippi"){const span=document.createElement("span");span.className="formula";span.textContent="Klassische Koordinaten: "+s.cExpr+" ≈ "+fmt(s.cValue);li.append(span);}list.append(li);}host.append(list);}
+function showConversion(r,tree){const host=el("conversion");host.replaceChildren();host.hidden=true;if(!r||r.error)return;host.hidden=false;const s=document.createElement("strong");s.textContent="Isomorphe Umrechnung (Pippi → klassisch → Pippi)";host.append(s);if(tree){try{paragraph(host,"Klassisch übersetzter Ausdruck (gerundete Koeffizienten): "+compileCoordinates(tree,env()),"math");}catch(e){paragraph(host,"Einzelne Koordinatenschritte siehe Rechenweg.");}}const lastStep=r.steps.at(-1);if(lastStep)paragraph(host,"Letzter klassischer Rechenschritt: "+lastStep.cExpr,"math");paragraph(host,"Klassisches Koordinatenergebnis T(x) ≈ "+fmt(r.coord),"math");paragraph(host,"Rücktransformation T⁻¹("+fmt(r.coord)+") ≈ "+fmt(U(r.coord)),"math");}
+function calculate(commit=false){const text=input.value.trim();let tree;el("status").classList.remove("error");el("steps-title").textContent=mode==="pippi"?"Pippi-Rechenweg":"Klassischer Rechenweg";el("pippi-expr").textContent=disp(text,"pippi");el("normal-expr").textContent=disp(text,"standard");
+ try{tree=parse(text);}catch(e){last=null;["result","pippi-value","normal-value"].forEach(id=>el(id).textContent="–");el("status").textContent=e.message;el("status").classList.add("error");showSteps({error:e.message});showConversion();return;}
+ const pp=safe(tree,"pippi",env()),nn=safe(tree,"standard",env()),r=mode==="pippi"?pp:nn;last=r.error?null:r.value;
+ el("pippi-value").textContent=pp.error?"–":fmt(pp.value);el("normal-value").textContent=nn.error?"–":fmt(nn.value);el("pippi-value").title=pp.error||"";el("normal-value").title=nn.error||"";
+ el("result").textContent=r.error?"–":fmt(r.value);el("status").textContent=r.error||"Ergebnis (ggf. gerundet)";
+ if(r.error)el("status").classList.add("error");showSteps(r);showConversion(pp,tree);
+ if(commit&&!r.error){history.unshift({expr:text,mode,value:r.value,angle,ansAtCalculation:ans,memAtCalculation:mem});ans=r.value;history=history.slice(0,12);renderHistory();el("status").textContent="Ergebnis in Ans übernommen.";}}
+function renderHistory(){const host=el("history");host.replaceChildren();if(!history.length){paragraph(host,"Noch keine gespeicherte Berechnung. Mit = wird die aktuelle Rechnung übernommen.");return;}
+ for(const item of history){const b=document.createElement("button");b.className="history-row";const left=document.createElement("span");left.textContent=item.expr+" ("+(item.mode==="pippi"?"Pippi":"klassisch")+", "+item.angle.toUpperCase()+")";const right=document.createElement("strong");right.textContent=fmt(item.value);b.append(left,right);b.addEventListener("click",()=>{setMode(item.mode,false);setAngle(item.angle,false);input.value=disp(norm(item.expr).replace(/\b(ans|mem)\b/gi,(_,name)=>"("+literal(name.toLowerCase()==="ans"?item.ansAtCalculation:item.memAtCalculation)+")"),mode);calculate();});host.append(b);}}
+function setMode(m,recalc=true){mode=m;input.value=disp(input.value,mode);el("mode-pippi").setAttribute("aria-pressed",String(mode==="pippi"));el("mode-standard").setAttribute("aria-pressed",String(mode==="standard"));el("input-label").textContent=mode==="pippi"?"Pippi-Ausdruck":"Klassischer Ausdruck";
+ for(const b of keyButtons)if(b.dataset.op){b.textContent=syms[mode][b.dataset.op];b.setAttribute("aria-label",(mode==="pippi"?"Pippi-":"")+({"+":"Addition","-":"Subtraktion","*":"Multiplikation","/":"Division"}[b.dataset.op]));}
+ el("equation-form").textContent=mode==="pippi"?"a ⊛ (x²) ⊕ b ⊛ x ⊕ c = 0. Die Potenz verwendet die gewöhnliche Anzahl 2.":"ax² + bx + c = 0.";
+ if(recalc){calculate();if(activeTab==="matrix")runMatrix();if(activeTab==="equation")runEquation();}}
+function setAngle(a,recalc=true){angle=a;el("angle-rad").setAttribute("aria-pressed",String(angle==="rad"));el("angle-deg").setAttribute("aria-pressed",String(angle==="deg"));if(recalc)calculate();}
+function insert(s){let start=input.selectionStart??input.value.length,end=input.selectionEnd??start;input.setRangeText(s,start,end,"end");input.focus();}
+function del(){let start=input.selectionStart??input.value.length,end=input.selectionEnd??start;if(start===end)start=Math.max(0,start-1);input.setRangeText("",start,end,"end");input.focus();}
+function doKey(code){try{if(code==="clear"){input.value="";input.focus();}
+ else if(code==="delete")del();else if(code==="equals"){calculate(true);input.focus();return;}
+ else if(code==="signwrap"){input.value=input.value.trim()?"-("+input.value+")":"-";input.focus();input.setSelectionRange(input.value.length,input.value.length);}
+ else if(code==="memclear"){mem=0;calculate();el("status").textContent="Speicher gelöscht.";return;}
+ else if(code==="memrecall"){insert(literal(mem));}
+ else if(["memstore","memadd","memsub"].includes(code)){if(last===null)throw Error("Kein gültiges Ergebnis zum Speichern.");mem=code==="memstore"?last:arithmetic(code==="memadd"?"+":"-",mem,last,mode);el("status").textContent="Speicher: "+fmt(mem);return;}
+ else if(Object.hasOwn(syms[mode],code))insert(syms[mode][code]);else insert(code);
+ calculate();
+ }catch(e){el("status").textContent=e.message;el("status").classList.add("error");}}
+el("keys").addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault();});
+el("keys").addEventListener("click",e=>{const b=e.target.closest("[data-key]");if(b)doKey(b.dataset.key);});
+input.addEventListener("input",()=>calculate());input.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="="){e.preventDefault();calculate(true);}else if(e.key==="Escape"){input.value="";calculate();}});
+el("mode-pippi").addEventListener("click",()=>setMode("pippi"));el("mode-standard").addEventListener("click",()=>setMode("standard"));el("angle-rad").addEventListener("click",()=>setAngle("rad"));el("angle-deg").addEventListener("click",()=>setAngle("deg"));
+el("clear-history").addEventListener("click",()=>{history=[];renderHistory();});
+function setTab(tab){activeTab=tab;for(const t of ["scalar","matrix","equation"]){el("view-"+t).hidden=t!==tab;el("tab-"+t).setAttribute("aria-selected",String(t===tab));}if(tab==="matrix")runMatrix();if(tab==="equation")runEquation();}
+for(const t of ["scalar","matrix","equation"])el("tab-"+t).addEventListener("click",()=>setTab(t));
+function renderMat(parent,label,A){heading(parent,label);const box=document.createElement("div");box.className="matrix-wrap";const table=document.createElement("table");table.className="matrix-table";table.setAttribute("aria-label",label);for(const row of A){const tr=document.createElement("tr");for(const v of row){const td=document.createElement("td");td.textContent=fmt(v);tr.append(td);}table.append(tr);}box.append(table);parent.append(box);}
+function showMatrixControls(){const op=el("matrix-op").value;el("matrix-b-field").hidden=!["add","sub","mul","solve"].includes(op);el("scalar-field").hidden=op!=="scale";el("matrix-b-label").textContent=op==="solve"?"Vektor b (eine Spalte)":"Matrix B";}
+function matrixDisplay(host,r,op,m){const P=m==="pippi",label=P?"Pippi-Ergebnis":"Klassisches Ergebnis";
+ if(op==="solve"){const v=r.value;heading(host,label+" · "+({none:"keine Lösung",unique:"eindeutige Lösung",infinite:"unendlich viele Lösungen"}[v.kind]));paragraph(host,"Rang(A) = "+v.rank+" (gewöhnliche Dimension)");
+ if(v.x){renderMat(host,v.kind==="unique"?"Lösungsvektor x":"Partikuläre Lösung x₀",v.x.map(x=>[x]));if(v.basis.length){for(let i=0;i<v.basis.length;i++)renderMat(host,"Basisvektor v"+(i+1),v.basis[i].map(x=>[x]));paragraph(host,P?"x = x₀ ⊕ t₁ ⊛ v₁ ⊕ …, tᵢ beliebige Pippi-Zahlen.":"x = x₀ + t₁v₁ + …, tᵢ ∈ ℝ.");}}
+ if(P){renderMat(host,"Klassische Koordinaten [T(A) | T(b)]",r.X.map((row,i)=>[...row,...r.Y[i]]));renderMat(host,"Klassische reduzierte Zeilenstufenform",r.coord.R);if(r.coord.x)renderMat(host,"Klassische Lösungskoordinaten z = T(x)",r.coord.x.map(x=>[x]));}else renderMat(host,"Reduzierte Zeilenstufenform",r.coord.R);return;}
+ if(Array.isArray(r.value))renderMat(host,label,r.value);else{heading(host,label);paragraph(host,fmt(r.value),"math");}
+ if(P){renderMat(host,"T(A) · klassische Eingangsmatrix",r.X);if(r.Y)renderMat(host,"T(B)",r.Y);if(op==="scale")paragraph(host,"T(s) = "+fmt(r.scale),"math");if(op!=="rank"){if(Array.isArray(r.coord))renderMat(host,"Klassisches Rechenergebnis vor T⁻¹",r.coord);else paragraph(host,"Klassisches Rechenergebnis vor T⁻¹: "+fmt(r.coord),"math");}else paragraph(host,"Rang ist invariant unter dem komponentenweisen Körperisomorphismus.");}}
+function runMatrix(){const host=el("matrix-result");host.replaceChildren();el("matrix-result-title").textContent=mode==="pippi"?"Pippi-Matrizenrechnung":"Klassische Matrizenrechnung";const op=el("matrix-op").value;
+ try{const A=parseMatrix(el("matrix-a").value),B=["add","sub","mul","solve"].includes(op)?parseMatrix(el("matrix-b").value):null,s=op==="scale"?readNumber(el("matrix-scalar").value):0;
+ const r=matrixCompute(A,B,s,op,mode);matrixDisplay(host,r,op,mode);
+ if(mode==="pippi"){const detail=document.createElement("details");detail.className="conversion";const summary=document.createElement("summary");summary.textContent="Klassische Rechnung mit denselben Eingabewerten";detail.append(summary);try{matrixDisplay(detail,matrixCompute(A,B,s,op,"standard"),op,"standard");}catch(e){paragraph(detail,e.message);}host.append(detail);}
+ }catch(e){paragraph(host,e.message);}}
+el("matrix-op").addEventListener("change",()=>{showMatrixControls();runMatrix();});el("matrix-calc").addEventListener("click",runMatrix);el("matrix-example").addEventListener("click",()=>{el("matrix-a").value="2; 1\n1; 3";el("matrix-b").value=el("matrix-op").value==="solve"?"4\n9":"1; 2\n3; 4";el("matrix-scalar").value="2";runMatrix();});
+function runEquation(){const host=el("eq-result");host.replaceChildren();try{const a=readNumber(el("eq-a").value),b=readNumber(el("eq-b").value),c=readNumber(el("eq-c").value);const r=polynomial(a,b,c,mode);heading(host,mode==="pippi"?"Pippi-Lösung":"Klassische Lösung");
+ if(r.kind==="none")paragraph(host,"Keine reelle Lösung.","math");else if(r.kind==="all")paragraph(host,"Alle reellen Zahlen sind Lösungen.","math");else for(let i=0;i<r.x.length;i++)paragraph(host,"x"+(i+1)+" ≈ "+fmt(r.x[i]),"math");
+ const [A,B,C]=r.coeff;heading(host,"Klassische Gleichung in "+(mode==="pippi"?"z = T(x)":"x"));paragraph(host,fmt(A)+" · "+(mode==="pippi"?"z":"x")+"² + ("+fmt(B)+") · "+(mode==="pippi"?"z":"x")+" + ("+fmt(C)+") = 0","math");if(mode==="pippi"&&r.z)for(let i=0;i<r.z.length;i++)paragraph(host,"z"+(i+1)+" ≈ "+fmt(r.z[i])+"  →  T⁻¹(z"+(i+1)+") ≈ "+fmt(r.x[i]),"math");if(mode==="pippi"){const n=polynomial(a,b,c,"standard");heading(host,"Klassische Vergleichsrechnung mit denselben Koeffizienten");paragraph(host,n.kind==="roots"?n.x.map(x=>fmt(x)).join("; "):n.kind==="none"?"Keine reelle Lösung":"Alle reellen Zahlen","math");}}
+ catch(e){paragraph(host,e.message);}}
+el("eq-calc").addEventListener("click",runEquation);el("eq-example").addEventListener("click",()=>{el("eq-a").value="1,5";el("eq-b").value="0";el("eq-c").value="-6";runEquation();});
+el("parameter").textContent=p.toLocaleString("de-DE",{maximumFractionDigits:12});showMatrixControls();setMode("pippi",false);calculate();
+</script></body></html>
