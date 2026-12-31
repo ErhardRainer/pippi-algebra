@@ -60,7 +60,7 @@ und bestimmt den Exponenten $p$ so, dass 4 ⊕ 3 = 9 gilt.
 
 Alles lässt sich in einer Abbildung zusammenfassen:
 
-$$T(x) = \operatorname{sgn}(x)\left(\frac{2|x|}{3}\right)^{p} \qquad T^{-1}(y) = \tfrac{3}{2}\,\operatorname{sgn}(y)\,|y|^{1/p}$$
+$$T(x) = \mathrm{sgn}(x)\left(\frac{2|x|}{3}\right)^{p} \qquad T^{-1}(y) = \tfrac{3}{2}\,\mathrm{sgn}(y)\,|y|^{1/p}$$
 
 Jede Pippi-Rechnung heißt: **hin mit T, gewöhnlich rechnen, zurück mit T⁻¹.**
 
@@ -255,7 +255,7 @@ Fehler gefunden oder eine weitere Erweiterung formalisiert? Issues und Pull Requ
 
 **Pippi Algebra** is a thought experiment in which `2 ⊛ 3 = 4`, `4 ⊕ 3 = 9` and `3 ⊛ 3 = 6` are all true. It does not break mathematics: it is ordinary real arithmetic in different coordinates.
 
-$$T(x) = \operatorname{sgn}(x)\left(\frac{2|x|}{3}\right)^{p}, \qquad 4^p + 3^p = 9^p, \qquad p \approx 0.7318$$
+$$T(x) = \mathrm{sgn}(x)\left(\frac{2|x|}{3}\right)^{p}, \qquad 4^p + 3^p = 9^p, \qquad p \approx 0.7318$$
 
 Transform with T, compute as usual, transform back. **Our ⊕ is not your +.**
 

@@ -295,7 +295,7 @@ $$
 Dies ist eine nichttriviale polynomiale Relation zwischen $2^p$ und $3^p$. Diese beiden Elemente können also höchstens einen zum Transzendenzgrad beitragen. Zusammen mit $L_2$ und $L_3$ erhalten wir
 
 $$
-\operatorname{trdeg}_{\mathbb Q}K\le3.
+\mathrm{trdeg}_{\mathbb Q}K\le3.
 $$
 
 Das widerspricht der unteren Schranke 4. Unter der Schanuel-Annahme kann $p$ somit nicht algebraisch sein, und ist folglich transzendent. $\square$
@@ -339,14 +339,14 @@ Diese beiden Identitäten sind die Grundlage des gesamten Gedankenexperiments. E
 Die ursprüngliche Potenzformel auf nichtnegativen Zahlen allein erlaubt keine beliebigen negativen Ergebnisse. Für einen Wissenschaftsrechner ist das unpraktisch. Eine bijektive Erweiterung verwendet deshalb die Vorzeichenfunktion:
 
 $$
-\boxed{T(x)=\operatorname{sgn}(x)
+\boxed{T(x)=\mathrm{sgn}(x)
 \left(\frac{2|x|}{3}\right)^p,\quad x\in\mathbb R.}
 $$
 
-Mit $\operatorname{sgn}(0)=0$ gilt für die inverse Abbildung
+Mit $\mathrm{sgn}(0)=0$ gilt für die inverse Abbildung
 
 $$
-\boxed{U(y)=T^{-1}(y)=\frac32\operatorname{sgn}(y)|y|^{1/p}.}
+\boxed{U(y)=T^{-1}(y)=\frac32\mathrm{sgn}(y)|y|^{1/p}.}
 $$
 
 Diese beiden Abbildungen sind auf der gesamten reellen Zahlengeraden stetig, streng monoton und bijektiv. Damit können alle vier Grundoperationen einheitlich definiert werden:
@@ -361,10 +361,10 @@ $$
 
 Die Multiplikation vereinfacht sich auch bei negativen Werten zu $\tfrac23ab$, die Division zu $\tfrac{3a}{2b}$. Das additive Inverse von $a$ ist weiterhin $-a$, weil $T$ und $U$ ungerade Funktionen sind.
 
-Für die Addition kann außerdem die direkte Formel mit vorzeichenbehafteten Potenzen angegeben werden. Mit $s(x)=\operatorname{sgn}(x)|x|^p$ gilt
+Für die Addition kann außerdem die direkte Formel mit vorzeichenbehafteten Potenzen angegeben werden. Mit $s(x)=\mathrm{sgn}(x)|x|^p$ gilt
 
 $$
-a\oplus b=\operatorname{sgn}(s(a)+s(b))
+a\oplus b=\mathrm{sgn}(s(a)+s(b))
 |s(a)+s(b)|^{1/p}.
 $$
 
@@ -455,8 +455,8 @@ Da $p<1$ ist, wächst diese Ableitung in der Nähe von null stark an und nimmt m
 Die Pippi-Einheit ist $1_P=U(1)=1{,}5$. Der Pippi-Einheitskreis ist die Menge der Punkte, für die
 
 $$
-\operatorname{Pow}_P(x,2)\oplus
-\operatorname{Pow}_P(y,2)=1_P
+\mathrm{Pow}_P(x,2)\oplus
+\mathrm{Pow}_P(y,2)=1_P
 $$
 
 gilt. Anwenden von $T$ ergibt
@@ -673,14 +673,14 @@ Diese Konvention unterscheidet sich von einer gewöhnlichen Division des beschri
 Bei Potenzen müssen zwei Interpretationen getrennt werden. Zunächst ist ein Exponent $n$ eine gewöhnliche natürliche Anzahl von Faktoren. Wiederholte Pippi-Multiplikation liefert für $n\ge1$
 
 $$
-\boxed{\operatorname{Pow}_P(a,n)=
+\boxed{\mathrm{Pow}_P(a,n)=
 \left(\frac23\right)^{n-1}a^n.}
 $$
 
 Bei $n=0$ wird das leere Produkt als $\mathbf1_P=1{,}5$ definiert, für $a\ne0$. Negative ganze Exponenten entsprechen der wiederholten Multiplikation des Pippi-Inversen. Der Rechner verwendet allgemein
 
 $$
-\operatorname{Pow}_P(a,n)=U(T(a)^n),
+\mathrm{Pow}_P(a,n)=U(T(a)^n),
 $$
 
 soweit die reelle gewöhnliche Potenz definiert ist. Insbesondere dient ein nichtganzzahliger, gewöhnlicher Exponent bei positiver Basis als kontinuierliche Erweiterung. $0^0$ und negative Potenzen von null werden in der Implementierung als nicht definiert behandelt.
@@ -702,13 +702,13 @@ Im Rechner steht das Zeichen `^` für diese Anzahl-Interpretation. Es ist rechts
 Alternativ kann der Exponent selbst als Pippi-Element verstanden werden. Dann wird er zusätzlich mit $T$ transformiert:
 
 $$
-\boxed{\operatorname{Pow}_{PP}(a,b)=U(T(a)^{T(b)}).}
+\boxed{\mathrm{Pow}_{PP}(a,b)=U(T(a)^{T(b)}).}
 $$
 
 Der Rechner nennt diese Operation `powp(a;b)`. Damit ist zum Beispiel
 
 $$
-\operatorname{Pow}_{PP}(a,U(2))=\operatorname{Pow}_P(a,2).
+\mathrm{Pow}_{PP}(a,U(2))=\mathrm{Pow}_P(a,2).
 $$
 
 Ein Benutzer darf daher nicht erwarten, dass `powp(3;2)` dasselbe ergibt wie `3^2`: Die gewöhnliche Beschriftung 2 ist nicht das interne Pippi-Element $U(2)$. Für eine vollständig strukturtreue Version von $x^y$ ist diese zusätzliche Transformation des zweiten Arguments wesentlich.
@@ -718,13 +718,13 @@ Ein Benutzer darf daher nicht erwarten, dass `powp(3;2)` dasselbe ergibt wie `3^
 Die $n$-te Wurzel mit gewöhnlichem positivem Grad $n$ ist die Umkehrung der entsprechenden Potenz auf ihrem jeweiligen Definitionsbereich:
 
 $$
-\operatorname{Root}_P(a,n)=U(\sqrt[n]{T(a)}).
+\mathrm{Root}_P(a,n)=U(\sqrt[n]{T(a)}).
 $$
 
 Für $a\ge0$ und $n>0$ erhält man
 
 $$
-\boxed{\operatorname{Root}_P(a,n)=
+\boxed{\mathrm{Root}_P(a,n)=
 \sqrt[n]{\left(\frac32\right)^{n-1}a}.}
 $$
 
@@ -745,17 +745,17 @@ Die Funktionen `sqrt(a)`, `cbrt(a)` und `root(a;n)` verwenden feste oder gewöhn
 Die Fakultät veranschaulicht erneut den Unterschied zwischen einer gewöhnlichen Anzahl und einem Pippi-Element. Eine natürliche Konstruktion multipliziert die gewöhnlich beschrifteten Zahlen 1 bis $n$ mit der Pippi-Multiplikation:
 
 $$
-\operatorname{FactN}_P(n)
+\mathrm{FactN}_P(n)
 =1\circledast2\circledast\cdots\circledast n
 =\left(\frac23\right)^{n-1}n!
 $$
 
-für gewöhnliche ganze $n\ge1$, und $\operatorname{FactN}_P(0)=1{,}5$. So gilt $3!_P=8/3$, denn $1\circledast2=4/3$, und $(4/3)\circledast3=8/3$.
+für gewöhnliche ganze $n\ge1$, und $\mathrm{FactN}_P(0)=1{,}5$. So gilt $3!_P=8/3$, denn $1\circledast2=4/3$, und $(4/3)\circledast3=8/3$.
 
 Die vollständig übertragene Fakultät ist dagegen
 
 $$
-\operatorname{Fact}_P(a)=U(T(a)!),
+\mathrm{Fact}_P(a)=U(T(a)!),
 $$
 
 wobei $T(a)$ eine nichtnegative ganze Zahl sein muss. Beim internen Element $U(3)$ beträgt das Ergebnis $U(6)\approx17{,}356726$. Die beiden Funktionen besitzen unterschiedliche Definitionsbereiche und dürfen nicht verwechselt werden. Der Rechner bietet beide: `n!` beziehungsweise `factn(n)` für gewöhnlich beschriftete Faktoren, `fact(a)` für die transportierte klassische Fakultät.
@@ -824,7 +824,7 @@ Der Rechner unterstützt RAD und DEG. Das Winkelmaß wird in den klassischen Koo
 
 Auch Hyperbelsinus, Hyperbelkosinus, Hyperbeltangens, Betrag, Signum, Minimum, Maximum und Rundungsfunktionen können übertragen werden. Da $T$ streng monoton ist, stimmen das Pippi-Minimum und Pippi-Maximum mit der gewöhnlichen Auswahl des kleineren oder größeren Zahlenwerts überein. Wegen der Ungeradheit von $T$ stimmt auch der Betrag mit dem gewöhnlichen Betrag überein.
 
-Die übertragene Signumfunktion liefert unter anderem $\mathbf1_P$ statt der gewöhnlichen 1 für positive Argumente. Der übertragene Floor-Operator liefert interne ganze Elemente: $\operatorname{floor}_P(x)=U(\lfloor T(x)\rfloor)$. Das unterscheidet ihn von der Rundung zur Anzeige eines gewöhnlichen reellen Näherungswertes auf dem Bildschirm. Letztere ist keine Pippi-Rechenoperation, sondern Darstellung.
+Die übertragene Signumfunktion liefert unter anderem $\mathbf1_P$ statt der gewöhnlichen 1 für positive Argumente. Der übertragene Floor-Operator liefert interne ganze Elemente: $\mathrm{floor}_P(x)=U(\lfloor T(x)\rfloor)$. Das unterscheidet ihn von der Rundung zur Anzeige eines gewöhnlichen reellen Näherungswertes auf dem Bildschirm. Letztere ist keine Pippi-Rechenoperation, sondern Darstellung.
 
 # 9. Gleichungen und Gleichungssysteme
 

@@ -297,7 +297,7 @@ $$
 This is a non-trivial polynomial relation between $2^p$ and $3^p$. These two elements can therefore contribute at most one to the transcendence degree. Together with $L_2$ and $L_3$ we obtain
 
 $$
-\operatorname{trdeg}_{\mathbb Q}K\le3.
+\mathrm{trdeg}_{\mathbb Q}K\le3.
 $$
 
 This contradicts the lower bound of 4. Under Schanuel's assumption, $p$ therefore cannot be algebraic and is consequently transcendental. $\square$
@@ -341,14 +341,14 @@ These two identities are the foundation of the whole thought experiment. An expr
 The original power formula on the non-negative numbers alone does not permit arbitrary negative results. For a scientific calculator this is impractical. A bijective extension therefore uses the sign function:
 
 $$
-\boxed{T(x)=\operatorname{sgn}(x)
+\boxed{T(x)=\mathrm{sgn}(x)
 \left(\frac{2|x|}{3}\right)^p,\quad x\in\mathbb R.}
 $$
 
-With $\operatorname{sgn}(0)=0$, the inverse map is
+With $\mathrm{sgn}(0)=0$, the inverse map is
 
 $$
-\boxed{U(y)=T^{-1}(y)=\frac32\operatorname{sgn}(y)|y|^{1/p}.}
+\boxed{U(y)=T^{-1}(y)=\frac32\mathrm{sgn}(y)|y|^{1/p}.}
 $$
 
 Both maps are continuous, strictly monotone and bijective on the whole real line. All four basic operations can thus be defined uniformly:
@@ -363,10 +363,10 @@ $$
 
 For negative values too, multiplication simplifies to $\tfrac23ab$ and division to $\tfrac{3a}{2b}$. The additive inverse of $a$ is still $-a$, because $T$ and $U$ are odd functions.
 
-For addition there is also a direct formula with signed powers. With $s(x)=\operatorname{sgn}(x)|x|^p$,
+For addition there is also a direct formula with signed powers. With $s(x)=\mathrm{sgn}(x)|x|^p$,
 
 $$
-a\oplus b=\operatorname{sgn}(s(a)+s(b))
+a\oplus b=\mathrm{sgn}(s(a)+s(b))
 |s(a)+s(b)|^{1/p}.
 $$
 
@@ -457,8 +457,8 @@ Since $p<1$, this derivative grows strongly near zero and decreases with increas
 The Pippi unit is $1_P=U(1)=1.5$. The Pippi unit circle is the set of points for which
 
 $$
-\operatorname{Pow}_P(x,2)\oplus
-\operatorname{Pow}_P(y,2)=1_P
+\mathrm{Pow}_P(x,2)\oplus
+\mathrm{Pow}_P(y,2)=1_P
 $$
 
 holds. Applying $T$ gives
@@ -675,14 +675,14 @@ This convention differs from ordinary division of the labelled value by 100, and
 For powers, two interpretations have to be kept apart. First, an exponent $n$ is an ordinary natural count of factors. Repeated Pippi multiplication gives, for $n\ge1$,
 
 $$
-\boxed{\operatorname{Pow}_P(a,n)=
+\boxed{\mathrm{Pow}_P(a,n)=
 \left(\frac23\right)^{n-1}a^n.}
 $$
 
 For $n=0$, the empty product is defined as $\mathbf1_P=1.5$, for $a\ne0$. Negative integer exponents correspond to repeated multiplication of the Pippi inverse. In general, the calculator uses
 
 $$
-\operatorname{Pow}_P(a,n)=U(T(a)^n),
+\mathrm{Pow}_P(a,n)=U(T(a)^n),
 $$
 
 wherever the ordinary real power is defined. In particular, a non-integer ordinary exponent with a positive base serves as a continuous extension. $0^0$ and negative powers of zero are treated as undefined in the implementation.
@@ -704,13 +704,13 @@ In the calculator, the symbol `^` stands for this count interpretation. It is ri
 Alternatively, the exponent itself can be understood as a Pippi element. It is then transformed by $T$ as well:
 
 $$
-\boxed{\operatorname{Pow}_{PP}(a,b)=U(T(a)^{T(b)}).}
+\boxed{\mathrm{Pow}_{PP}(a,b)=U(T(a)^{T(b)}).}
 $$
 
 The calculator calls this operation `powp(a;b)`. Thus, for example,
 
 $$
-\operatorname{Pow}_{PP}(a,U(2))=\operatorname{Pow}_P(a,2).
+\mathrm{Pow}_{PP}(a,U(2))=\mathrm{Pow}_P(a,2).
 $$
 
 A user must therefore not expect `powp(3;2)` to give the same result as `3^2`: the ordinary label 2 is not the internal Pippi element $U(2)$. For a fully structure-preserving version of $x^y$, this additional transformation of the second argument is essential.
@@ -720,13 +720,13 @@ A user must therefore not expect `powp(3;2)` to give the same result as `3^2`: t
 The $n$-th root with an ordinary positive degree $n$ is the inverse of the corresponding power on its domain:
 
 $$
-\operatorname{Root}_P(a,n)=U(\sqrt[n]{T(a)}).
+\mathrm{Root}_P(a,n)=U(\sqrt[n]{T(a)}).
 $$
 
 For $a\ge0$ and $n>0$ one obtains
 
 $$
-\boxed{\operatorname{Root}_P(a,n)=
+\boxed{\mathrm{Root}_P(a,n)=
 \sqrt[n]{\left(\frac32\right)^{n-1}a}.}
 $$
 
@@ -747,17 +747,17 @@ The functions `sqrt(a)`, `cbrt(a)` and `root(a;n)` use fixed or ordinary degrees
 The factorial once again illustrates the difference between an ordinary count and a Pippi element. One natural construction multiplies the ordinarily labelled numbers 1 to $n$ with Pippi multiplication:
 
 $$
-\operatorname{FactN}_P(n)
+\mathrm{FactN}_P(n)
 =1\circledast2\circledast\cdots\circledast n
 =\left(\frac23\right)^{n-1}n!
 $$
 
-for ordinary integers $n\ge1$, and $\operatorname{FactN}_P(0)=1.5$. Thus $3!_P=8/3$, since $1\circledast2=4/3$ and $(4/3)\circledast3=8/3$.
+for ordinary integers $n\ge1$, and $\mathrm{FactN}_P(0)=1.5$. Thus $3!_P=8/3$, since $1\circledast2=4/3$ and $(4/3)\circledast3=8/3$.
 
 The fully transferred factorial, by contrast, is
 
 $$
-\operatorname{Fact}_P(a)=U(T(a)!),
+\mathrm{Fact}_P(a)=U(T(a)!),
 $$
 
 where $T(a)$ must be a non-negative integer. For the internal element $U(3)$ the result is $U(6)\approx17.356726$. The two functions have different domains and must not be confused. The calculator offers both: `n!` or `factn(n)` for ordinarily labelled factors, and `fact(a)` for the transported classical factorial.
@@ -826,7 +826,7 @@ The calculator supports RAD and DEG. The angle measure is interpreted in classic
 
 Hyperbolic sine, hyperbolic cosine, hyperbolic tangent, absolute value, sign, minimum, maximum and rounding functions can be transferred as well. Since $T$ is strictly monotone, the Pippi minimum and maximum agree with the ordinary choice of the smaller or larger value. Because $T$ is odd, the absolute value also agrees with the ordinary absolute value.
 
-Among other things, the transferred sign function returns $\mathbf1_P$ instead of the ordinary 1 for positive arguments. The transferred floor operator returns internal integer elements: $\operatorname{floor}_P(x)=U(\lfloor T(x)\rfloor)$. This distinguishes it from rounding an ordinary real approximation for display on screen. The latter is not a Pippi operation but presentation.
+Among other things, the transferred sign function returns $\mathbf1_P$ instead of the ordinary 1 for positive arguments. The transferred floor operator returns internal integer elements: $\mathrm{floor}_P(x)=U(\lfloor T(x)\rfloor)$. This distinguishes it from rounding an ordinary real approximation for display on screen. The latter is not a Pippi operation but presentation.
 
 # 9. Equations and Systems of Equations
 
